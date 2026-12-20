@@ -13,10 +13,13 @@ import 'package:fl_clash/common/print.dart';
 import 'package:fl_clash/common/release_asset.dart';
 import 'package:fl_clash/common/release_version.dart';
 import 'package:fl_clash/common/string.dart';
+import 'package:fl_clash/common/system.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' show join;
+
+enum ProjectReleaseError implements Exception { unavailable, empty }
 
 class Request {
   static const _releasesPerPage = 100;
@@ -119,10 +122,53 @@ class Request {
   }
 
   Future<Map<String, dynamic>> newestRelease(UpdateChannel channel) {
+    if (system.isOhos) return newestHarmonyRelease(channel);
     return switch (channel) {
       UpdateChannel.stable => latestRelease(),
       UpdateChannel.pre => newestOfAllReleases(),
     };
+  }
+
+  /// HarmonyOS opens the published release, independent of the desktop
+  /// installer's asset naming and checksum files.
+  Future<Map<String, dynamic>> newestHarmonyRelease(
+    UpdateChannel channel,
+  ) async {
+    Map<String, dynamic>? latest;
+    ReleaseVersion? highest;
+    for (var page = 1; page <= _releasePages; page++) {
+      final List<dynamic> releases;
+      try {
+        final response = await dio.get<List<dynamic>>(
+          'https://api.github.com/repos/$repository/releases',
+          queryParameters: {'per_page': _releasesPerPage, 'page': page},
+          options: Options(
+            responseType: ResponseType.json,
+            sendTimeout: const Duration(seconds: 10),
+            receiveTimeout: const Duration(seconds: 10),
+          ),
+        );
+        releases = response.data ?? (throw ProjectReleaseError.unavailable);
+      } on DioException {
+        throw ProjectReleaseError.unavailable;
+      }
+      for (final release in releases.whereType<Map<String, dynamic>>()) {
+        final tag = release['tag_name'];
+        if (release['draft'] != false || tag is! String) continue;
+        final version = ReleaseVersion.tryParse(tag);
+        if (version == null) continue;
+        if (channel == UpdateChannel.stable &&
+            (release['prerelease'] == true || version.isPrerelease)) {
+          continue;
+        }
+        if (highest == null || version > highest) {
+          latest = release;
+          highest = version;
+        }
+      }
+      if (releases.length < _releasesPerPage) break;
+    }
+    return latest ?? (throw ProjectReleaseError.empty);
   }
 
   /// `releases/latest` never names a prerelease, so this reads the list. The

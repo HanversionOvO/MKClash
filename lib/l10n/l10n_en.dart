@@ -418,10 +418,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app\'s settings.';
+      'Receiving a link from your phone needs the Nearby devices permission, which lets MKClash reach the local network. Turn it on in the app\'s settings.';
 
   @override
-  String get sendFromPhonePageTitle => 'Send a link to FlClash';
+  String get sendFromPhonePageTitle => 'Send a link to MKClash';
 
   @override
   String get sendFromPhonePageHint => 'Subscription link or proxy share link';
@@ -438,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareQrcodeTip =>
-      'Scan with FlClash on another device to import this profile.';
+      'Scan with MKClash on another device to import this profile.';
 
   @override
   String get qrcodeTooLongTip =>
@@ -517,7 +517,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get project => 'Project';
+  String get project => 'Project home';
+
+  @override
+  String get reportIssue => 'Report an issue';
+
+  @override
+  String get updateSource => 'Update source';
+
+  @override
+  String get viewReleases => 'View releases';
+
+  @override
+  String get releasesUnavailable =>
+      'Could not load public MKClash releases. Check your network connection or repository access.';
+
+  @override
+  String get noProjectReleases =>
+      'No MKClash releases are available on this channel yet.';
 
   @override
   String get core => 'Core';
@@ -529,8 +546,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabAnimation => 'Tab animation';
 
   @override
-  String get desc =>
-      'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.';
+  String get desc => 'A HarmonyOS proxy client built with Flutter and Concord.';
 
   @override
   String get startVpn => 'Starting VPN…';
@@ -1058,16 +1074,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get externalLink => 'External link';
 
   @override
-  String get otherContributors => 'Other contributors';
-
-  @override
-  String get appIconDesign => 'App icon design';
+  String get contributors => 'Contributors';
 
   @override
   String get autoCloseConnections => 'Auto close connections';
 
   @override
   String get onlyStatisticsProxy => 'Only count proxy traffic';
+
+  @override
+  String get vpnNotificationSettings => 'VPN notification settings';
+
+  @override
+  String get vpnConnected => 'VPN connected';
+
+  @override
+  String get disconnectVpn => 'Disconnect VPN';
 
   @override
   String get showNotificationStopAction => 'Stop button in notification';
@@ -1368,7 +1390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'Before using FlClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".';
+      'Before using MKClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".';
 
   @override
   String get disclaimerSoftwareTitle => 'Nature of the software';
@@ -2528,11 +2550,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.';
+      'Helper service unavailable; TUN mode cannot be enabled. Reinstall MKClash to restore it.';
 
   @override
   String get helperInsecureDirTip =>
-      'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.';
+      'The folder the Helper is copied to (MKClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.';
 
   @override
   String get tunAuthorizationFailed =>
@@ -2543,12 +2565,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows refused to run FlClashCore.exe (error $code). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash in that policy or turn it off, then try again.';
+    return 'Windows refused to run MKClashCore.exe (error $code). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow MKClash in that policy or turn it off, then try again.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash again. Smart App Control cannot be turned back on without reinstalling Windows.';
+      'Windows Smart App Control blocked MKClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start MKClash again. Smart App Control cannot be turned back on without reinstalling Windows.';
 
   @override
   String get hideFromList => 'Hide from list';
@@ -3399,7 +3421,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.';
+      'MKClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.';
 
   @override
   String get errorDetails => 'Error details';
@@ -4244,7 +4266,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'FlClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.';
+      'MKClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.';
 
   @override
   String get generateCertificate => 'Generate certificate';
@@ -4254,7 +4276,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      'The new certificate replaces the current one, which FlClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.';
+      'The new certificate replaces the current one, which MKClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.';
 
   @override
   String get exportCertificate => 'Export certificate';
@@ -4341,7 +4363,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'Root was found, so the certificate goes into the system\'s trusted certificates as a FlClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.';
+      'Root was found, so the certificate goes into the system\'s trusted certificates as a MKClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4367,7 +4389,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return 'The old certificate, $name, is still among the system\'s trusted CAs. Allow FlClash root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.';
+    return 'The old certificate, $name, is still among the system\'s trusted CAs. Allow MKClash root access in your root manager and regenerate, or remove the MKClash MITM CA module there and restart.';
   }
 
   @override
@@ -4393,14 +4415,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'The FlClash MITM CA root module added the certificate to the system. Allow FlClash root access in your root manager and try again, or remove the module there and restart.';
+      'The MKClash MITM CA root module added the certificate to the system. Allow MKClash root access in your root manager and try again, or remove the module there and restart.';
 
   @override
   String get mitmDecryptHost => 'Decrypt this host';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return 'Add $host to the hostname list? FlClash can then read what is sent to it, cookies and passwords included.';
+    return 'Add $host to the hostname list? MKClash can then read what is sent to it, cookies and passwords included.';
   }
 
   @override
@@ -4496,7 +4518,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mitmClientSourceRisk(Object addresses) {
-    return 'It decrypts only for these clients: $addresses. With TUN on, this device\'s apps reach FlClash from the TUN\'s address, so they may be left out.';
+    return 'It decrypts only for these clients: $addresses. With TUN on, this device\'s apps reach MKClash from the TUN\'s address, so they may be left out.';
   }
 
   @override
@@ -4549,7 +4571,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      'This rule needs device or network details FlClash cannot read';
+      'This rule needs device or network details MKClash cannot read';
 
   @override
   String get mitmSkipRequirement =>
@@ -4557,7 +4579,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipManagedCa =>
-      'FlClash manages the CA certificate; a module cannot change it';
+      'MKClash manages the CA certificate; a module cannot change it';
 
   @override
   String get mitmSkipProxies =>
@@ -4565,11 +4587,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'A feature of the app this was written for that FlClash does not have';
+      'A feature of the app this was written for that MKClash does not have';
 
   @override
   String get mitmSkipReflect =>
-      'FlClash cannot send packets back to their sender';
+      'MKClash cannot send packets back to their sender';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -4782,7 +4804,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRestartTip =>
-      'FlClash closes to install the update and opens again when it is done.';
+      'MKClash closes to install the update and opens again when it is done.';
 
   @override
   String get updateDownloadFailed => 'The update could not be downloaded.';
@@ -5063,7 +5085,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tailnetStartHint =>
-      'Tailscale will connect automatically when the FlClash service starts.';
+      'Tailscale will connect automatically when the MKClash service starts.';
 
   @override
   String get tailnetRetryHint =>
@@ -5200,7 +5222,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.';
+      'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through MKClash.';
 
   @override
   String get deviceName => 'Device name';
@@ -5333,4 +5355,66 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mkDevices => 'Multi-device collaboration';
+
+  @override
+  String get mkDiscover => 'Find trusted devices';
+
+  @override
+  String get mkDevicesInfo =>
+      'Install MKClash on both devices and enable Wi-Fi, Bluetooth and device collaboration. Select a device, then approve the status request on it.';
+
+  @override
+  String get mkStatusConsent =>
+      'Share the current running status and proxy mode with this device once?';
+
+  @override
+  String get mkReadStatus => 'View status';
+
+  @override
+  String get mkWaiting => 'Waiting for approval…';
+
+  @override
+  String get mkUnavailable =>
+      'Collaboration unavailable. Check connectivity, permissions and both app versions.';
+
+  @override
+  String get mkKnock => 'Tap phones together';
+
+  @override
+  String get mkKnockInfo =>
+      'Confirm on both phones, then touch their top edges to exchange status and proxy mode once.';
+
+  @override
+  String get mkBundle => 'HarmonyOS bundle name';
+
+  @override
+  String get mkListHint =>
+      'Enter comma-separated bundle names. Include up to 256 apps or exclude up to 255. Saving reapplies an active VPN.';
+
+  @override
+  String get mkInvalidBundle =>
+      'Check bundle names, count and whether MKClash is included.';
+
+  @override
+  String get mkSharedFile => 'Import this profile file?';
+
+  @override
+  String get mkTouchPoint => 'Screen contact point';
+
+  @override
+  String get mkInvalidShare =>
+      'Could not read the profile. Share one subscription link or YAML file.';
+
+  @override
+  String get mkRejected => 'Status sharing declined';
+
+  @override
+  String get mkShareFile => 'Share profile file';
+
+  @override
+  String get mkShareWarning =>
+      'This file may contain proxy credentials. Share only with trusted recipients.';
 }

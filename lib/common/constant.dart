@@ -11,8 +11,10 @@ import 'package:flutter/widgets.dart';
 import 'layout.dart';
 import 'system.dart';
 
-/// Subscription servers match it in the User-Agent and the Helper accepts a
-/// Core socket only under a directory of this name.
+const appDisplayName = 'MKClash';
+
+/// The upstream identity also names existing WebDAV backups and the desktop
+/// Helper's allowed socket directory.
 const appName = 'FlClash';
 
 /// The status card's glow while su is granted stays off until the card shows
@@ -141,7 +143,10 @@ const systemDnsRecordKey = 'system_dns_record';
 const bootRecordKey = 'boot_record';
 const appliedConfigMd5Key = 'applied_config_md5';
 const hostCredentialKey = 'host_credential';
-const repository = 'concord-net/FlClash';
+const projectOwner = 'HanversionOvO';
+const repository = '$projectOwner/MKClash';
+const projectUrl = 'https://github.com/$repository';
+const releasesUrl = '$projectUrl/releases';
 const maxMobileWidth = 600;
 const maxLaptopWidth = 840;
 const defaultTestUrl = 'https://www.gstatic.com/generate_204';

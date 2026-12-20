@@ -139,6 +139,24 @@ void main() {
   });
 
   group('installedVersionLabel', () {
+    test(
+      'presents the installed build code separately from the release version',
+      () {
+        expect(
+          installedVersionLabel(
+            '1.0.0',
+            builtTag: '',
+            buildNumber: '2026122001',
+          ),
+          'v1.0.0 (2026122001)',
+        );
+        expect(
+          installedReleaseVersion('1.0.0', builtTag: ''),
+          lessThan(_v('v1.0.1')),
+        );
+      },
+    );
+
     test('names a prerelease by the tag it was built from', () {
       expect(
         installedVersionLabel('1.2.0', builtTag: 'v1.2.0-pre.3+1'),

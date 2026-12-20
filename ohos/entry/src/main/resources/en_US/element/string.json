@@ -1,0 +1,40 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "MKClash"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "MKClash"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "MKClash"
+    },
+    {
+      "name": "pasteboard_reason",
+      "value": "Read text when you paste it into a subscription URL, configuration, or another text field."
+    },
+    {
+      "name": "devices_reason",
+      "value": "Find trusted devices and share MKClash status with your approval."
+    },
+    {
+      "name": "card_desc",
+      "value": "View proxy status and open profiles or proxies."
+    },
+    {
+      "name": "card_open",
+      "value": "Open app"
+    },
+    {
+      "name": "card_profiles",
+      "value": "Profiles"
+    },
+    {
+      "name": "card_proxies",
+      "value": "Proxies"
+    }
+  ]
+}

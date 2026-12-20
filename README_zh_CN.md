@@ -1,135 +1,49 @@
-<div align="center">
+<p align="center"><img src="ohos/AppScope/resources/base/media/mkclash_foreground.png" width="116" alt="MKClash"></p>
 
-<img src="assets/images/icon.png" alt="FlClash" width="88">
+# MKClash
 
-# FlClash
+[English](README.md) · [版本下载](https://github.com/HanversionOvO/MKClash/releases) · [构建和真机记录](docs/MKClash.md)
 
-基于 Concord 内核的多平台代理客户端，简单易用，开源无广告。
+MKClash 是适用于 HarmonyOS 7 手机、平板和二合一电脑的 Flutter 代理客户端，使用 Concord 内核，接入了鸿蒙系统 VPN、文件管理、通知、桌面卡片和多设备协同。
 
-[English](README.md) · **简体中文**
+## 下载和使用
 
-[![Release](https://img.shields.io/github/v/release/concord-net/FlClash?style=flat-square&label=release)](https://github.com/concord-net/FlClash/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/total?style=flat-square&logo=github)](https://github.com/concord-net/FlClash/releases)
-[![License](https://img.shields.io/github/license/concord-net/FlClash?style=flat-square)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/FlClash)
+从 [GitHub Releases](https://github.com/HanversionOvO/MKClash/releases/latest) 下载 **ARM64 未签名 HAP**。目标 SDK 为 26.0.0。安装前需要使用适用的鸿蒙证书与授权文件完成签名。签名不同可能无法覆盖已有安装，请先备份配置。
 
-[官网](https://concord-net.github.io/FlClash/zh) · [下载](#下载) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
+应用不提供订阅或代理账号。打开「配置」，导入可信的本地文件、订阅链接或二维码。检查配置和代理模式后再启动服务。首次使用系统 VPN 时，请在设备上确认授权。
 
-</div>
+## 主要功能
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="snapshots/preview-dark.png">
-    <img alt="FlClash 在 MacBook 与手机上的仪表盘" src="snapshots/preview.png" width="92%">
-  </picture>
-</p>
+- 可选本地代理或系统 VPN。按鸿蒙包名设置应用白名单、黑名单，配置 DNS，通过通知查看流量或断开 VPN。
+- 从文件管理器打开 YAML，使用系统分享面板接收配置，支持扫码和 `mkclash://install-config` 链接导入。
+- 桌面卡片显示运行状态和代理模式。二合一电脑支持状态栏菜单、关闭时隐藏窗口、Dock 动态图标和批量测速进度。
+- 支持跨设备接续页面。查看其他设备的运行状态和代理模式需对端确认，接续后源端可继续运行。
 
-## 功能
-
-- **一个应用覆盖 Android、Windows、macOS 和 Linux**，桌面端同时提供 x64 与 ARM64 版本。
-- **Concord 内核**：规则分流、代理组、延迟测试、系统代理与 TUN 模式。
-- **配置管理**：通过订阅链接或文件导入配置，内置编辑器，支持覆写脚本以及自定义规则、代理和代理组。
-- **实时查看**连接、请求、DNS 查询和日志。
-- **Material You 设计，融合 Apple 式交互**：支持动态取色、浅色与深色主题，连续曲率圆角，弹出面板可在几档高度间吸附，布局随屏幕从手机到桌面自适应；界面组件来自 [prism_ui](https://github.com/chen08209/prism_ui)。
-- **备份与恢复**：通过 WebDAV 或本地文件。
-- **平台细节**：Android 上有快捷设置磁贴、分应用代理和 Android TV 支持；桌面端有托盘菜单和全局快捷键。
-- **开源无广告**，以 GPL-3.0 协议发布。
-
-## 下载
-
-从 [GitHub Releases](https://github.com/concord-net/FlClash/releases/latest) 获取最新版本，或打开
-[官网](https://concord-net.github.io/FlClash/zh#download)，它会自动为你的设备选好安装包。
-
-| 平台 | 安装包 | 说明 |
-| --- | --- | --- |
-| Android | `arm64`（arm64-v8a）、`armv7`（armeabi-v7a）、`amd64`（x86_64）三种 APK | 绝大多数手机选 `arm64`。也可以通过下方的 F-Droid 仓库安装。 |
-| Windows 10 及以上 | 安装版（`.exe`）或便携版（`.zip`），分 x64 与 ARM64 | 骁龙等 ARM 架构笔记本选 ARM64。 |
-| macOS 12 及以上 | Apple Silicon 与 Intel 两种 DMG | 也可以通过 Homebrew 安装。 |
-| Linux | `.deb`、`.rpm` 和 AppImage，分 x64 与 ARM64 | 托盘依赖见下方说明。 |
-
-<p>
-  <a href="https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD"><img alt="Get it on F-Droid" src="snapshots/get-it-on-fdroid.svg" height="56"></a>
-  <a href="https://github.com/concord-net/FlClash/releases/latest"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
-</p>
-
-**Homebrew**
-
-```bash
-brew tap chen08209/tap
-brew install --cask flclash
-```
-
-**macOS 首次打开**
-
-应用未经 Apple 公证，macOS 第一次会拒绝打开。拖进“应用程序”后运行
-`xattr -dr com.apple.quarantine /Applications/FlClash*.app`，或在“系统设置 > 隐私与安全性”里点“仍要打开”。之后的更新在应用内直接安装。
-
-**Linux 托盘图标**
-
-托盘图标是 StatusNotifierItem。KDE Plasma、XFCE 和多数面板直接显示；GNOME 需要安装 AppIndicator and KStatusNotifierItem Support 扩展。
-
-**无人值守的桌面环境**
-
-FlClash 要在免责声明被接受后才会启动核心。在容器等无人点击的环境里，可在应用的环境变量中设置
-`FLCLASH_ACCEPT_DISCLAIMER=1`，首次启动时即视为接受。
-
-## 使用
-
-**通过链接导入配置。** 打开下面格式的链接，即可把订阅导入 FlClash。`clashmeta://` 和 `flclash://` 开头的链接同样可用。
-
-```text
-clash://install-config?url=<经过 URL 编码的订阅链接>
-```
-
-**Android 自动化。** Tasker、MacroDroid 等应用可以用下面的 Action 启动 Activity，从而启动、停止或切换代理：
-
-```text
-com.follow.clash.action.START
-com.follow.clash.action.STOP
-com.follow.clash.action.TOGGLE
-```
-
-在电脑上也可以通过 adb 触发：
-
-```bash
-adb shell am start -a com.follow.clash.action.TOGGLE
-```
+手机碰一碰和跨设备接收位置感知需要兼容硬件。本版未包含可选的 Tailscale 子库。各项功能的验证范围请见[功能清单](docs/MKClash.md#系统分享卡片和多设备)。
 
 ## 从源码构建
 
-需要 [Flutter](https://docs.flutter.dev/get-started/install) 3.50（正式版构建使用 3.50.2）、[Go](https://go.dev/dl/) 1.27，
-以及通过 rustup 安装的 [Rust](https://rustup.rs/)。桌面端需要在对应系统上构建，Android 在任意系统上都能构建。
+已验证的开发环境为 Apple Silicon Mac、DevEco Studio、HarmonyOS SDK 26.0.1、Git、Python 3、rustup 和 DevEco CLI。初始化脚本会准备固定版本的 Flutter、插件及 Rust 交叉编译工具链，并给两个子模块应用鸿蒙适配补丁。
 
 ```bash
-git clone --recursive https://github.com/concord-net/FlClash.git
-cd FlClash
-flutter pub get
-dart run tool/package.dart android   # 或 windows、macos、linux
+git clone https://github.com/HanversionOvO/MKClash.git
+cd MKClash
+./tool/ohos/bootstrap.sh
+./tool/ohos/build.sh --release
 ```
 
-安装包输出到 `dist/`。Go 内核和 Rust 库会在 Flutter 构建过程中一并编译。
+正式构建使用 Flutter Release、`APP_ENV=stable` 和优化后的原生库，输出 `dist/MKClash-v1.0.0-HarmonyOS-arm64-unsigned.hap`。如需制作可部署的调试签名包，请参照[构建与签名说明](docs/MKClash.md#在本机重建)。
 
-| 平台 | 额外依赖 |
+| 目录 | 内容 |
 | --- | --- |
-| Android | 带 NDK 的 Android SDK。加上 `--arch arm64` 可以只构建单个 ABI。 |
-| Windows | 编译内核用的 GCC（MinGW-w64），以及打包安装程序用的 [Inno Setup](https://jrsoftware.org/isinfo.php) 6。 |
-| macOS | Xcode 与 Node.js。脚本会通过 npm 安装 `appdmg`。 |
-| Linux | Debian 或 Ubuntu。脚本会用 apt 安装构建所需的软件包，并下载 `appimagetool`。 |
+| [lib](lib) | Flutter 界面、状态、配置管理与平台通道 |
+| [ohos](ohos) | 鸿蒙宿主、VPN 扩展、原生桥接与桌面卡片 |
+| [tool/ohos](tool/ohos) | 工具链初始化、子模块补丁、构建与产物校验 |
+| [docs](docs) | 移植调研、验证记录和使用限制 |
+| [test](test) | 单元测试、组件测试与平台交互测试 |
 
-其余选项可以运行 `dart run tool/package.dart --help` 查看，例如用 `--targets` 只构建部分安装包格式，用 `--dry-run` 列出这次会生成的文件。
+## 许可证与致谢
 
-## 支持
+本项目基于 [FlClash v0.9.6](https://github.com/concord-net/FlClash/tree/dc3f620159197a3bfeb99f6d70185266d314de42)，使用 [Concord](https://github.com/concord-net/concord) 和 [Prism UI](https://github.com/chen08209/prism_ui)。保留上游历史与许可证，按 [GNU GPL v3](LICENSE) 分发。第三方组件保留各自的版权声明。
 
-给仓库点一个 Star 是支持项目最简单的方式。问题讨论和更新通知请关注 [Telegram 频道](https://t.me/FlClash)，
-Bug 与功能建议请提交到 [GitHub Issues](https://github.com/concord-net/FlClash/issues)。
-
-<a href="https://star-history.com/#concord-net/FlClash&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=concord-net/FlClash&type=Date&theme=dark">
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=concord-net/FlClash&type=Date" width="640">
-  </picture>
-</a>
-
-## 许可证
-
-FlClash 以 [GPL-3.0 协议](LICENSE)发布。
+[反馈问题](https://github.com/HanversionOvO/MKClash/issues)时，请先移除私钥、订阅链接、个人标识和连接记录。

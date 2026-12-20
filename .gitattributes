@@ -1,2 +1,4 @@
 # freezed emits lines of trailing spaces, and generated code is never edited by hand.
 lib/**/generated/** -whitespace
+# A unified diff uses a single space for unchanged empty lines.
+tool/ohos/*.patch whitespace=-blank-at-eol

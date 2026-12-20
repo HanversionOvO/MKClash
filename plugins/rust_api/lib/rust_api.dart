@@ -2,6 +2,9 @@ library;
 
 import 'src/rust/frb_generated.dart';
 
+export 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    show ExternalLibrary;
+
 export 'src/rust/api/app_icon.dart';
 export 'src/rust/api/charset.dart';
 export 'src/rust/api/device.dart';

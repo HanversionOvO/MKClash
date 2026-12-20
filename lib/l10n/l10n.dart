@@ -83,7 +83,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -91,7 +92,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -894,13 +897,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendFromPhonePermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app\'s settings.'**
+  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets MKClash reach the local network. Turn it on in the app\'s settings.'**
   String get sendFromPhonePermissionDenied;
 
   /// No description provided for @sendFromPhonePageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send a link to FlClash'**
+  /// **'Send a link to MKClash'**
   String get sendFromPhonePageTitle;
 
   /// No description provided for @sendFromPhonePageHint.
@@ -930,7 +933,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareQrcodeTip.
   ///
   /// In en, this message translates to:
-  /// **'Scan with FlClash on another device to import this profile.'**
+  /// **'Scan with MKClash on another device to import this profile.'**
   String get shareQrcodeTip;
 
   /// No description provided for @qrcodeTooLongTip.
@@ -1062,8 +1065,38 @@ abstract class AppLocalizations {
   /// No description provided for @project.
   ///
   /// In en, this message translates to:
-  /// **'Project'**
+  /// **'Project home'**
   String get project;
+
+  /// No description provided for @reportIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get reportIssue;
+
+  /// No description provided for @updateSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Update source'**
+  String get updateSource;
+
+  /// No description provided for @viewReleases.
+  ///
+  /// In en, this message translates to:
+  /// **'View releases'**
+  String get viewReleases;
+
+  /// No description provided for @releasesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load public MKClash releases. Check your network connection or repository access.'**
+  String get releasesUnavailable;
+
+  /// No description provided for @noProjectReleases.
+  ///
+  /// In en, this message translates to:
+  /// **'No MKClash releases are available on this channel yet.'**
+  String get noProjectReleases;
 
   /// No description provided for @core.
   ///
@@ -1086,7 +1119,7 @@ abstract class AppLocalizations {
   /// No description provided for @desc.
   ///
   /// In en, this message translates to:
-  /// **'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.'**
+  /// **'A HarmonyOS proxy client built with Flutter and Concord.'**
   String get desc;
 
   /// No description provided for @startVpn.
@@ -2067,17 +2100,11 @@ abstract class AppLocalizations {
   /// **'External link'**
   String get externalLink;
 
-  /// No description provided for @otherContributors.
+  /// No description provided for @contributors.
   ///
   /// In en, this message translates to:
-  /// **'Other contributors'**
-  String get otherContributors;
-
-  /// No description provided for @appIconDesign.
-  ///
-  /// In en, this message translates to:
-  /// **'App icon design'**
-  String get appIconDesign;
+  /// **'Contributors'**
+  String get contributors;
 
   /// No description provided for @autoCloseConnections.
   ///
@@ -2090,6 +2117,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only count proxy traffic'**
   String get onlyStatisticsProxy;
+
+  /// No description provided for @vpnNotificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN notification settings'**
+  String get vpnNotificationSettings;
+
+  /// No description provided for @vpnConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN connected'**
+  String get vpnConnected;
+
+  /// No description provided for @disconnectVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect VPN'**
+  String get disconnectVpn;
 
   /// No description provided for @showNotificationStopAction.
   ///
@@ -2676,7 +2721,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerDesc.
   ///
   /// In en, this message translates to:
-  /// **'Before using FlClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
+  /// **'Before using MKClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
   String get disclaimerDesc;
 
   /// No description provided for @disclaimerSoftwareTitle.
@@ -4662,13 +4707,13 @@ abstract class AppLocalizations {
   /// No description provided for @helperCorruptTip.
   ///
   /// In en, this message translates to:
-  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.'**
+  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall MKClash to restore it.'**
   String get helperCorruptTip;
 
   /// No description provided for @helperInsecureDirTip.
   ///
   /// In en, this message translates to:
-  /// **'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.'**
+  /// **'The folder the Helper is copied to (MKClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.'**
   String get helperInsecureDirTip;
 
   /// No description provided for @tunAuthorizationFailed.
@@ -4686,13 +4731,13 @@ abstract class AppLocalizations {
   /// No description provided for @coreBlockedByPolicyTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash in that policy or turn it off, then try again.'**
+  /// **'Windows refused to run MKClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow MKClash in that policy or turn it off, then try again.'**
   String coreBlockedByPolicyTip(Object code);
 
   /// No description provided for @coreBlockedBySmartAppControlTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash again. Smart App Control cannot be turned back on without reinstalling Windows.'**
+  /// **'Windows Smart App Control blocked MKClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start MKClash again. Smart App Control cannot be turned back on without reinstalling Windows.'**
   String get coreBlockedBySmartAppControlTip;
 
   /// No description provided for @hideFromList.
@@ -6150,7 +6195,7 @@ abstract class AppLocalizations {
   /// No description provided for @initFailedTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
+  /// **'MKClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
   String get initFailedTip;
 
   /// No description provided for @errorDetails.
@@ -7608,7 +7653,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmEnableTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
+  /// **'MKClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
   String get mitmEnableTip;
 
   /// No description provided for @generateCertificate.
@@ -7626,7 +7671,7 @@ abstract class AppLocalizations {
   /// No description provided for @regenerateCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The new certificate replaces the current one, which FlClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
+  /// **'The new certificate replaces the current one, which MKClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
   String get regenerateCertificateTip;
 
   /// No description provided for @exportCertificate.
@@ -7764,7 +7809,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmInstallSystemCaTip.
   ///
   /// In en, this message translates to:
-  /// **'Root was found, so the certificate goes into the system\'s trusted certificates as a FlClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.'**
+  /// **'Root was found, so the certificate goes into the system\'s trusted certificates as a MKClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.'**
   String get mitmInstallSystemCaTip;
 
   /// No description provided for @mitmInstallUserCaTip.
@@ -7800,7 +7845,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmOldSystemCertificateLeftTip.
   ///
   /// In en, this message translates to:
-  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow FlClash root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.'**
+  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow MKClash root access in your root manager and regenerate, or remove the MKClash MITM CA module there and restart.'**
   String mitmOldSystemCertificateLeftTip(Object name);
 
   /// No description provided for @removeCertificate.
@@ -7842,7 +7887,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmRemoveSystemCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The FlClash MITM CA root module added the certificate to the system. Allow FlClash root access in your root manager and try again, or remove the module there and restart.'**
+  /// **'The MKClash MITM CA root module added the certificate to the system. Allow MKClash root access in your root manager and try again, or remove the module there and restart.'**
   String get mitmRemoveSystemCertificateTip;
 
   /// No description provided for @mitmDecryptHost.
@@ -7854,7 +7899,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmDecryptHostTip.
   ///
   /// In en, this message translates to:
-  /// **'Add {host} to the hostname list? FlClash can then read what is sent to it, cookies and passwords included.'**
+  /// **'Add {host} to the hostname list? MKClash can then read what is sent to it, cookies and passwords included.'**
   String mitmDecryptHostTip(Object host);
 
   /// No description provided for @mitmClientRefusedCertificate.
@@ -8010,7 +8055,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmClientSourceRisk.
   ///
   /// In en, this message translates to:
-  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach FlClash from the TUN\'s address, so they may be left out.'**
+  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach MKClash from the TUN\'s address, so they may be left out.'**
   String mitmClientSourceRisk(Object addresses);
 
   /// No description provided for @mitmClientSourceTunTip.
@@ -8088,7 +8133,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipDeviceRule.
   ///
   /// In en, this message translates to:
-  /// **'This rule needs device or network details FlClash cannot read'**
+  /// **'This rule needs device or network details MKClash cannot read'**
   String get mitmSkipDeviceRule;
 
   /// No description provided for @mitmSkipRequirement.
@@ -8100,7 +8145,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipManagedCa.
   ///
   /// In en, this message translates to:
-  /// **'FlClash manages the CA certificate; a module cannot change it'**
+  /// **'MKClash manages the CA certificate; a module cannot change it'**
   String get mitmSkipManagedCa;
 
   /// No description provided for @mitmSkipProxies.
@@ -8112,13 +8157,13 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipAppOnly.
   ///
   /// In en, this message translates to:
-  /// **'A feature of the app this was written for that FlClash does not have'**
+  /// **'A feature of the app this was written for that MKClash does not have'**
   String get mitmSkipAppOnly;
 
   /// No description provided for @mitmSkipReflect.
   ///
   /// In en, this message translates to:
-  /// **'FlClash cannot send packets back to their sender'**
+  /// **'MKClash cannot send packets back to their sender'**
   String get mitmSkipReflect;
 
   /// No description provided for @mitmSkipSkipVerifyAll.
@@ -8484,7 +8529,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateRestartTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash closes to install the update and opens again when it is done.'**
+  /// **'MKClash closes to install the update and opens again when it is done.'**
   String get updateRestartTip;
 
   /// No description provided for @updateDownloadFailed.
@@ -8916,7 +8961,7 @@ abstract class AppLocalizations {
   /// No description provided for @tailnetStartHint.
   ///
   /// In en, this message translates to:
-  /// **'Tailscale will connect automatically when the FlClash service starts.'**
+  /// **'Tailscale will connect automatically when the MKClash service starts.'**
   String get tailnetStartHint;
 
   /// No description provided for @tailnetRetryHint.
@@ -9156,7 +9201,7 @@ abstract class AppLocalizations {
   /// No description provided for @meshSubnetBypassNote.
   ///
   /// In en, this message translates to:
-  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.'**
+  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through MKClash.'**
   String get meshSubnetBypassNote;
 
   /// No description provided for @deviceName.
@@ -9356,6 +9401,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 inbound of this subscription was ignored. You can trust the subscription in its settings.} other{{count} inbounds of this subscription were ignored. You can trust the subscription in its settings.}}'**
   String ignoredInbounds(num count);
+
+  /// No description provided for @mkDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-device collaboration'**
+  String get mkDevices;
+
+  /// No description provided for @mkDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Find trusted devices'**
+  String get mkDiscover;
+
+  /// No description provided for @mkDevicesInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Install MKClash on both devices and enable Wi-Fi, Bluetooth and device collaboration. Select a device, then approve the status request on it.'**
+  String get mkDevicesInfo;
+
+  /// No description provided for @mkStatusConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the current running status and proxy mode with this device once?'**
+  String get mkStatusConsent;
+
+  /// No description provided for @mkReadStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'View status'**
+  String get mkReadStatus;
+
+  /// No description provided for @mkWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval…'**
+  String get mkWaiting;
+
+  /// No description provided for @mkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration unavailable. Check connectivity, permissions and both app versions.'**
+  String get mkUnavailable;
+
+  /// No description provided for @mkKnock.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap phones together'**
+  String get mkKnock;
+
+  /// No description provided for @mkKnockInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm on both phones, then touch their top edges to exchange status and proxy mode once.'**
+  String get mkKnockInfo;
+
+  /// No description provided for @mkBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'HarmonyOS bundle name'**
+  String get mkBundle;
+
+  /// No description provided for @mkListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter comma-separated bundle names. Include up to 256 apps or exclude up to 255. Saving reapplies an active VPN.'**
+  String get mkListHint;
+
+  /// No description provided for @mkInvalidBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check bundle names, count and whether MKClash is included.'**
+  String get mkInvalidBundle;
+
+  /// No description provided for @mkSharedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Import this profile file?'**
+  String get mkSharedFile;
+
+  /// No description provided for @mkTouchPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen contact point'**
+  String get mkTouchPoint;
+
+  /// No description provided for @mkInvalidShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the profile. Share one subscription link or YAML file.'**
+  String get mkInvalidShare;
+
+  /// No description provided for @mkRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Status sharing declined'**
+  String get mkRejected;
+
+  /// No description provided for @mkShareFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share profile file'**
+  String get mkShareFile;
+
+  /// No description provided for @mkShareWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This file may contain proxy credentials. Share only with trusted recipients.'**
+  String get mkShareWarning;
 }
 
 class _AppLocalizationsDelegate

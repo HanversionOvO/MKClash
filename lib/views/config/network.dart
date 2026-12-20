@@ -573,6 +573,10 @@ class NetworkListView extends StatelessWidget {
       ),
       children: [
         if (system.isAndroid) const VpnSections(),
+        if (system.isOhos)
+          generateSection(
+            items: const [VPNItem(), Ipv6Item(), DNSHijackingItem()],
+          ),
         if (system.isDesktop) const SystemProxySection(),
         const NetworkOptionsSection(),
         TunSection(

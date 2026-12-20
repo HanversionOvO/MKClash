@@ -1,17 +1,23 @@
 name: fl_clash
-description: A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.
+description: MKClash, a Flutter and Concord proxy client for HarmonyOS phones, tablets and 2-in-1 devices.
 publish_to: 'none'
-version: 0.9.6+2026110401
+version: 1.0.0+2026122001
 environment:
   sdk: '>=3.10.0 <4.0.0'
   flutter: '>=3.50.0'
 
 hooks:
   user_defines:
+    sqlite3:
+      source:
+        linux: system
+        default: sqlite3
+      name:
+        linux: mkclash_sqlite
     setup:
-      build_assets: true
+      build_assets: false
     rust_api:
-      build_assets: true
+      build_assets: false
 
 dependencies:
   flutter:
@@ -24,6 +30,7 @@ dependencies:
   shared_preferences: ^2.5.6
   shared_preferences_platform_interface: ^2.4.2
   json_annotation: ^4.12.0
+  cross_file: ^0.3.5+5
   file_picker: ^13.3.3
   mobile_scanner: ^7.4.2
   collection: ^1.19.1
@@ -75,7 +82,6 @@ dev_dependencies:
   drift_dev: ^2.35.1
   test: ^1.32.0
   sqlite3: ^3.7.0
-  cross_file: ^0.3.5+5
   mocktail: ^1.0.5
 
 flutter:
@@ -84,7 +90,7 @@ flutter:
     - assets/data/
     - assets/fonts/
     - assets/images/
-    - assets/images/avatar/
+    - assets/images/avatar/hanversionovo.jpg
     - assets/images/services/
     - concord/assets/ca-certificates.crt
     - path: assets/images/tray/unix/

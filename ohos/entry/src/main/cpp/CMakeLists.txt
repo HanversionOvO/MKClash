@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.5.0)
+project(mkclash)
+add_library(vpn_pipe SHARED vpn_pipe.cpp)
+target_compile_features(vpn_pipe PRIVATE cxx_std_17)
+target_link_libraries(vpn_pipe PUBLIC libace_napi.z.so libdl.so)

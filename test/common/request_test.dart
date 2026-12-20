@@ -263,6 +263,42 @@ void main() {
     const api = 'api.github.com/repos/$repository/releases';
     const feed = 'github.com/$repository/releases.atom';
 
+    test(
+      'HarmonyOS selects public MKClash releases without desktop assets',
+      () async {
+        final request = requestAnswering({
+          'api.github.com/repos/HanversionOvO/MKClash/releases': () => json([
+            {'tag_name': 'v9.0.0', 'draft': true},
+            {'tag_name': 'nightly', 'draft': false},
+            {'tag_name': 'v1.0.2', 'draft': false},
+            {'tag_name': 'v1.0.10', 'draft': false, 'body': 'Changes'},
+            {'tag_name': 'v1.1.0', 'draft': false, 'prerelease': true},
+            {'tag_name': 'v1.2.0-beta.2', 'draft': false},
+          ]),
+        });
+        final stable = await request.newestHarmonyRelease(UpdateChannel.stable);
+        final preview = await request.newestHarmonyRelease(UpdateChannel.pre);
+        expect(stable['tag_name'], 'v1.0.10');
+        expect(stable['body'], 'Changes');
+        expect(preview['tag_name'], 'v1.2.0-beta.2');
+      },
+    );
+
+    test(
+      'HarmonyOS distinguishes no published builds from an inaccessible repository',
+      () async {
+        final request = requestAnswering({api: () => json([])});
+        await expectLater(
+          request.newestHarmonyRelease(UpdateChannel.pre),
+          throwsA(ProjectReleaseError.empty),
+        );
+        await expectLater(
+          requestAnswering({}).newestHarmonyRelease(UpdateChannel.stable),
+          throwsA(ProjectReleaseError.unavailable),
+        );
+      },
+    );
+
     test('stable reads only the latest release', () async {
       final request = requestAnswering({
         '$api/latest': () => json({'tag_name': 'v1.2.0'}),

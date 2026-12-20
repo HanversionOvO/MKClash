@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "mkclash",
+  "version": "1.0.0",
+  "description": "MKClash for HarmonyOS",
+  "main": "",
+  "author": "HanversionOvO",
+  "license": "GPL-3.0",
+  "dependencies": {}
+}

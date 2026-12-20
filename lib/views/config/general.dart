@@ -5,6 +5,7 @@ import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/state.dart';
 import 'package:fl_clash/views/config/on_demand.dart';
 import 'package:fl_clash/views/config/override.dart';
 import 'package:fl_clash/views/config/user_agents.dart';
@@ -264,7 +265,7 @@ ConfigToggleItem _appSettingToggle({
 class GeneralView extends ConsumerWidget {
   const GeneralView({super.key});
 
-  List<Widget> _startupItems(AppLocalizations appLocalizations) {
+  List<Widget> _startupItems(AppLocalizations appLocalizations, WidgetRef ref) {
     return [
       if (system.isDesktop || system.isAndroid)
         _appSettingToggle(
@@ -292,19 +293,27 @@ class GeneralView extends ConsumerWidget {
         select: (state) => state.minimizeOnExit,
         update: (state, value) => state.copyWith(minimizeOnExit: value),
       ),
-      if (system.isAndroid) ...[
+      if (system.isAndroid)
         _appSettingToggle(
           title: (l) => l.exclude,
           select: (state) => state.hidden,
           update: (state, value) => state.copyWith(hidden: value),
         ),
+      if (system.isOhos)
+        ListItem(
+          title: Text(appLocalizations.vpnNotificationSettings),
+          onTap: () {
+            final vpn = ref.read(coreHandlerProvider).ohosCore?.vpn;
+            if (vpn != null) globalState.safeRun(vpn.openNotificationSettings);
+          },
+        ),
+      if (system.isAndroid || system.isOhos)
         _appSettingToggle(
           title: (l) => l.showNotificationStopAction,
           select: (state) => state.showNotificationStopAction,
           update: (state, value) =>
               state.copyWith(showNotificationStopAction: value),
         ),
-      ],
     ];
   }
 
@@ -428,7 +437,7 @@ class GeneralView extends ConsumerWidget {
         children: [
           generateSection(
             title: appLocalizations.startupAndBackground,
-            items: _startupItems(appLocalizations),
+            items: _startupItems(appLocalizations, ref),
             footer: appLocalizations.autoRunDesc,
           ),
           generateSection(

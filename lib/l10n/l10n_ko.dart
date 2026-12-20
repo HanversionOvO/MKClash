@@ -412,10 +412,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      '휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
+      '휴대폰에서 링크를 받으려면 MKClash가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
 
   @override
-  String get sendFromPhonePageTitle => 'FlClash로 링크 보내기';
+  String get sendFromPhonePageTitle => 'MKClash로 링크 보내기';
 
   @override
   String get sendFromPhonePageHint => '구독 링크 또는 프록시 공유 링크';
@@ -430,7 +430,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => '휴대폰에서 받은 링크를 가져올까요?';
 
   @override
-  String get shareQrcodeTip => '다른 기기의 FlClash로 스캔하면 이 프로필을 가져올 수 있습니다.';
+  String get shareQrcodeTip => '다른 기기의 MKClash로 스캔하면 이 프로필을 가져올 수 있습니다.';
 
   @override
   String get qrcodeTooLongTip => '이 링크는 너무 길어 QR 코드로 만들 수 없습니다. 링크 복사를 사용하세요.';
@@ -502,7 +502,23 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get project => '프로젝트';
+  String get project => '프로젝트 홈페이지';
+
+  @override
+  String get reportIssue => '문제 신고';
+
+  @override
+  String get updateSource => '업데이트 출처';
+
+  @override
+  String get viewReleases => '릴리스 보기';
+
+  @override
+  String get releasesUnavailable =>
+      'MKClash 공개 릴리스를 불러올 수 없습니다. 네트워크 연결이나 저장소 접근 권한을 확인하세요.';
+
+  @override
+  String get noProjectReleases => '이 채널에는 아직 MKClash 릴리스가 없습니다.';
 
   @override
   String get core => '코어';
@@ -514,8 +530,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tabAnimation => '탭 애니메이션';
 
   @override
-  String get desc =>
-      'Concord 코어 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.';
+  String get desc => 'Flutter와 Concord 기반의 HarmonyOS 프록시 클라이언트입니다.';
 
   @override
   String get startVpn => 'VPN 시작 중…';
@@ -1029,16 +1044,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get externalLink => '외부 링크';
 
   @override
-  String get otherContributors => '기타 기여자';
-
-  @override
-  String get appIconDesign => '앱 아이콘 디자인';
+  String get contributors => '기여자';
 
   @override
   String get autoCloseConnections => '연결 자동 종료';
 
   @override
   String get onlyStatisticsProxy => '프록시 트래픽만 집계';
+
+  @override
+  String get vpnNotificationSettings => 'VPN 알림 설정';
+
+  @override
+  String get vpnConnected => 'VPN 연결됨';
+
+  @override
+  String get disconnectVpn => 'VPN 연결 해제';
 
   @override
   String get showNotificationStopAction => '알림에 중지 버튼 표시';
@@ -1333,7 +1354,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'FlClash(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
+      'MKClash(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
 
   @override
   String get disclaimerSoftwareTitle => '소프트웨어의 성격';
@@ -2476,11 +2497,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. FlClash를 다시 설치하여 복구하세요.';
+      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. MKClash를 다시 설치하여 복구하세요.';
 
   @override
   String get helperInsecureDirTip =>
-      'Helper가 복사되는 폴더(Program Files의 FlClashHelperService)를 다른 계정에서 수정할 수 있어 헬퍼 서비스를 등록할 수 없습니다. 해당 폴더의 권한을 확인한 뒤 다시 시도하세요.';
+      'Helper가 복사되는 폴더(Program Files의 MKClashHelperService)를 다른 계정에서 수정할 수 있어 헬퍼 서비스를 등록할 수 없습니다. 해당 폴더의 권한을 확인한 뒤 다시 시도하세요.';
 
   @override
   String get tunAuthorizationFailed => 'TUN 권한을 받지 못해 이번 실행에서는 TUN을 사용하지 않습니다.';
@@ -2490,12 +2511,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 FlClash를 허용하거나 정책을 끈 후 다시 시도하세요.';
+    return 'Windows에서 MKClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 MKClash를 허용하거나 정책을 끈 후 다시 시도하세요.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 FlClash를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
+      '서명되지 않아 Windows Smart App Control이 MKClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 MKClash를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
 
   @override
   String get hideFromList => '목록에서 숨기기';
@@ -3321,7 +3342,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
+      'MKClash를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
 
   @override
   String get errorDetails => '오류 세부 정보';
@@ -4140,7 +4161,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      '켜면 FlClash가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
+      '켜면 MKClash가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
 
   @override
   String get generateCertificate => '인증서 생성';
@@ -4150,7 +4171,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '새 인증서가 현재 인증서를 대체하며, FlClash는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
+      '새 인증서가 현재 인증서를 대체하며, MKClash는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
 
   @override
   String get exportCertificate => '인증서 내보내기';
@@ -4232,7 +4253,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'root가 감지되어 인증서가 Magisk, KernelSU 또는 APatch 모듈 \"FlClash MITM CA\"로 시스템 신뢰 인증서에 추가됩니다. 이후 이 기기의 모든 앱이 이를 신뢰하며, 개인 키를 가진 사람은 이 기기의 HTTPS 트래픽을 복호화할 수 있습니다. 되돌리려면 인증서를 다시 생성하거나 root 관리자에서 모듈을 제거한 뒤 다시 시작하세요. root가 거부되면 사용자 인증서로 설치합니다.';
+      'root가 감지되어 인증서가 Magisk, KernelSU 또는 APatch 모듈 \"MKClash MITM CA\"로 시스템 신뢰 인증서에 추가됩니다. 이후 이 기기의 모든 앱이 이를 신뢰하며, 개인 키를 가진 사람은 이 기기의 HTTPS 트래픽을 복호화할 수 있습니다. 되돌리려면 인증서를 다시 생성하거나 root 관리자에서 모듈을 제거한 뒤 다시 시작하세요. root가 거부되면 사용자 인증서로 설치합니다.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4258,7 +4279,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'FlClash MITM CA\' 모듈을 제거하고 다시 시작하세요.';
+    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 MKClash의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'MKClash MITM CA\' 모듈을 제거하고 다시 시작하세요.';
   }
 
   @override
@@ -4284,14 +4305,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      '인증서는 루트 모듈 \'FlClash MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
+      '인증서는 루트 모듈 \'MKClash MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 MKClash의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
 
   @override
   String get mitmDecryptHost => '이 호스트 복호화';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '$host을(를) 호스트 이름 목록에 추가할까요? FlClash가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
+    return '$host을(를) 호스트 이름 목록에 추가할까요? MKClash가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
   }
 
   @override
@@ -4438,22 +4459,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      '이 규칙에는 FlClash가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
+      '이 규칙에는 MKClash가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
 
   @override
   String get mitmSkipRequirement => '이 기기는 이 줄의 사용 조건을 충족하지 않습니다';
 
   @override
-  String get mitmSkipManagedCa => 'CA 인증서는 FlClash가 관리하며 모듈이 변경할 수 없습니다';
+  String get mitmSkipManagedCa => 'CA 인증서는 MKClash가 관리하며 모듈이 변경할 수 없습니다';
 
   @override
   String get mitmSkipProxies => '모듈은 프록시와 프록시 그룹을 변경할 수 없습니다';
 
   @override
-  String get mitmSkipAppOnly => '원래 앱에만 있는 기능으로, FlClash에는 대응하는 항목이 없습니다';
+  String get mitmSkipAppOnly => '원래 앱에만 있는 기능으로, MKClash에는 대응하는 항목이 없습니다';
 
   @override
-  String get mitmSkipReflect => 'FlClash는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
+  String get mitmSkipReflect => 'MKClash는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
 
   @override
   String get mitmSkipSkipVerifyAll => '모든 호스트에 대해 인증서 검증을 끌 수는 없습니다';
@@ -4656,7 +4677,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateNotVerified => '다운로드한 업데이트를 확인할 수 없습니다.';
 
   @override
-  String get updateRestartTip => '업데이트를 설치하기 위해 FlClash가 종료되며, 완료되면 다시 열립니다.';
+  String get updateRestartTip => '업데이트를 설치하기 위해 MKClash가 종료되며, 완료되면 다시 열립니다.';
 
   @override
   String get updateDownloadFailed => '업데이트를 다운로드할 수 없습니다.';
@@ -4921,7 +4942,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tailnetNewLink => '새 링크 받기';
 
   @override
-  String get tailnetStartHint => 'FlClash 서비스가 시작되면 Tailscale이 자동으로 연결됩니다.';
+  String get tailnetStartHint => 'MKClash 서비스가 시작되면 Tailscale이 자동으로 연결됩니다.';
 
   @override
   String get tailnetRetryHint => '다시 시도하면 재연결 없이 Tailscale 상태만 다시 확인합니다.';
@@ -5053,7 +5074,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 FlClash를 거치지 않습니다.';
+      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 MKClash를 거치지 않습니다.';
 
   @override
   String get deviceName => '기기 이름';
@@ -5177,4 +5198,60 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mkDevices => '기기 간 협업';
+
+  @override
+  String get mkDiscover => '신뢰할 수 있는 기기 찾기';
+
+  @override
+  String get mkDevicesInfo =>
+      '두 기기에 MKClash를 설치하고 Wi-Fi, 블루투스, 기기 간 협업을 켜세요. 선택한 기기에서 상태 요청을 승인하세요.';
+
+  @override
+  String get mkStatusConsent => '이번에만 이 기기에 실행 상태와 프록시 모드를 공유할까요?';
+
+  @override
+  String get mkReadStatus => '실행 상태 보기';
+
+  @override
+  String get mkWaiting => '상대 기기 승인 대기 중…';
+
+  @override
+  String get mkUnavailable => '연결, 권한 및 양쪽 앱 버전을 확인하세요.';
+
+  @override
+  String get mkKnock => '휴대폰 맞대기';
+
+  @override
+  String get mkKnockInfo => '두 휴대폰에서 확인한 뒤 상단을 맞대면 실행 상태와 프록시 모드를 한 번 교환합니다.';
+
+  @override
+  String get mkBundle => 'HarmonyOS 번들 이름';
+
+  @override
+  String get mkListHint =>
+      '번들 이름을 쉼표로 구분하세요. 허용은 최대 256개, 제외는 255개입니다. 저장하면 실행 중인 VPN 설정이 다시 적용됩니다.';
+
+  @override
+  String get mkInvalidBundle => '번들 이름과 개수를 확인하고 MKClash를 제거하세요.';
+
+  @override
+  String get mkSharedFile => '이 프로필 파일을 가져올까요?';
+
+  @override
+  String get mkTouchPoint => '화면 접촉 위치';
+
+  @override
+  String get mkInvalidShare => '구독 링크 또는 YAML 파일 하나를 공유하세요.';
+
+  @override
+  String get mkRejected => '상태 공유가 거부됨';
+
+  @override
+  String get mkShareFile => '프로필 파일 공유';
+
+  @override
+  String get mkShareWarning => '프록시 인증 정보가 포함될 수 있습니다. 신뢰할 수 있는 상대에게만 공유하세요.';
 }

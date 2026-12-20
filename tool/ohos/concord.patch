@@ -1,0 +1,333 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 5dba21b..0a587e0 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -945,6 +945,7 @@ dependencies = [
+  "concord-controller",
+  "concord-engine",
+  "concord-ffi",
++ "concord-ipc",
+  "concord-platform",
+  "concord-rpc",
+  "log",
+diff --git a/bins/android/Cargo.toml b/bins/android/Cargo.toml
+index c7d63d8..4a2fdfa 100644
+--- a/bins/android/Cargo.toml
++++ b/bins/android/Cargo.toml
+@@ -30,6 +30,9 @@ tracing = { workspace = true, features = ["release_max_level_debug"] }
+ log = { workspace = true, features = ["release_max_level_debug"] }
+ tracing-subscriber = { workspace = true }
+ 
++[target.'cfg(target_env = "ohos")'.dependencies]
++concord-ipc = { workspace = true }
++
+ [dev-dependencies]
+ serde_json = { workspace = true }
+ 
+diff --git a/bins/android/src/abi.rs b/bins/android/src/abi.rs
+index cdf1081..459a6f0 100644
+--- a/bins/android/src/abi.rs
++++ b/bins/android/src/abi.rs
+@@ -100,6 +100,42 @@ impl Context {
+ 
+ static CORE: OnceLock<Option<Core<CHost>>> = OnceLock::new();
+ 
++#[cfg(target_env = "ohos")]
++pub(crate) static VPN_ACTIVE: std::sync::atomic::AtomicBool =
++    std::sync::atomic::AtomicBool::new(false);
++
++/// # Safety
++/// The strings must be NUL-terminated and readable until this call returns.
++#[cfg(target_env = "ohos")]
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn concord_ohos_serve(path: *const c_char, key: *const c_char) -> i32 {
++    use std::ffi::CStr;
++    use std::sync::atomic::Ordering;
++
++    if path.is_null() || key.is_null() {
++        return -1;
++    }
++    catch_unwind(|| {
++        let Some(Some(core)) = CORE.get() else {
++            return -1;
++        };
++        // SAFETY: the caller keeps both C strings alive through this call.
++        let (path, key) = unsafe { (CStr::from_ptr(path), CStr::from_ptr(key)) };
++        let (Ok(path), Ok(key)) = (path.to_str(), key.to_str()) else {
++            return -1;
++        };
++        let Ok(token) = concord_ipc::Token::parse(key) else {
++            return -1;
++        };
++        if !path.starts_with('/') || VPN_ACTIVE.swap(true, Ordering::AcqRel) {
++            return -1;
++        }
++        core.serve_vpn(path.to_owned(), token);
++        0
++    })
++    .unwrap_or(-1)
++}
++
+ /// Starts the core, once per process; later calls only report whether it runs. `on_thread_start`,
+ /// when set, runs with `context` on every runtime thread before that thread does any work, which is
+ /// where a JVM host attaches it. Returns 0 when the core runs, -1 when it could not start.
+@@ -145,6 +181,38 @@ fn start(hook: Option<ThreadHook>) -> Option<Core<CHost>> {
+     }
+ }
+ 
++#[cfg(target_env = "ohos")]
++#[unsafe(no_mangle)]
++/// # Safety
++/// `totals` must be writable for two consecutive i64 values.
++pub unsafe extern "C" fn concord_ohos_traffic(only_proxy: bool, totals: *mut i64) -> bool {
++    if totals.is_null() || !VPN_ACTIVE.load(std::sync::atomic::Ordering::Acquire) {
++        return false;
++    }
++    catch_unwind(|| {
++        let Some(Some(core)) = CORE.get() else {
++            return false;
++        };
++        let (up, down) = core.control().engine().traffic_total(only_proxy);
++        // SAFETY: the caller supplied storage for the pair.
++        unsafe { totals.cast::<[i64; 2]>().write([up, down]) };
++        true
++    })
++    .unwrap_or(false)
++}
++
++#[cfg(target_env = "ohos")]
++#[unsafe(no_mangle)]
++pub extern "C" fn concord_ohos_network_changed() {
++    let _ = catch_unwind(|| {
++        if VPN_ACTIVE.load(std::sync::atomic::Ordering::Acquire)
++            && let Some(Some(core)) = CORE.get()
++        {
++            core.reset_network();
++        }
++    });
++}
++
+ /// Makes `host` the one the core asks for `protect` and connection owners, releasing the one before.
+ /// The struct is copied; null clears the host. Returns 0, or -1 when the core is not running, in
+ /// which case `host` is released right away.
+diff --git a/bins/android/src/core.rs b/bins/android/src/core.rs
+index ad86858..7150873 100644
+--- a/bins/android/src/core.rs
++++ b/bins/android/src/core.rs
+@@ -79,6 +79,29 @@ impl<C: PlatformHost> Core<C> {
+         &self.hub
+     }
+ 
++    #[cfg(target_env = "ohos")]
++    pub(crate) fn reset_network(&self) {
++        let engine = self.control.engine().clone();
++        self._runtime.spawn(async move { engine.reset_network() });
++    }
++
++    #[cfg(target_env = "ohos")]
++    pub(crate) fn serve_vpn(&self, address: String, token: concord_ipc::Token) {
++        let control = self.control.clone();
++        self._runtime.spawn(async move {
++            if let Ok(mut stream) = concord_ipc::dial(&address).await
++                && concord_ipc::initiate(&mut stream, &token).await.is_ok()
++            {
++                Server::new(control.clone())
++                    .serve(concord_ipc::FramedChannel::new(stream))
++                    .await;
++            }
++            control.adopted_fds().clear();
++            control.shutdown().await;
++            crate::abi::VPN_ACTIVE.store(false, std::sync::atomic::Ordering::Release);
++        });
++    }
++
+     /// The `VpnService` side that answers `protect` and the owner lookups, or none once it is gone.
+     pub fn set_platform_host(&self, host: Option<Arc<C>>) {
+         self.platform.set_host(host);
+diff --git a/crates/tun/src/device/mod.rs b/crates/tun/src/device/mod.rs
+index 25d0f8d..dfd4e05 100644
+--- a/crates/tun/src/device/mod.rs
++++ b/crates/tun/src/device/mod.rs
+@@ -3,13 +3,13 @@ use std::task::{Context, Poll, ready};
+ 
+ use crate::options::TunOptions;
+ 
+-#[cfg(target_os = "android")]
++#[cfg(any(target_os = "android", target_env = "ohos"))]
+ mod android;
+ #[cfg(target_os = "macos")]
+ mod apple;
+-#[cfg(target_os = "linux")]
++#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+ mod linux;
+-#[cfg(target_os = "linux")]
++#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+ pub(crate) use self::linux::add_ipv4_addresses;
+ #[cfg(not(any(
+     target_os = "linux",
+@@ -228,13 +228,13 @@ pub struct TunDevice {
+     inner: DeviceIo,
+     name: String,
+     index: Option<u32>,
+-    #[cfg(target_os = "linux")]
++    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+     offload: linux::Offload,
+ }
+ 
+ impl TunDevice {
+     /// Whether [`create`](Self::create) turns on offload where the kernel supports it.
+-    pub const OFFLOADS: bool = cfg!(target_os = "linux");
++    pub const OFFLOADS: bool = cfg!(all(target_os = "linux", not(target_env = "ohos")));
+ 
+     /// Creates the interface with every address of `options`, except further IPv4 addresses on
+     /// Linux, which take netlink and are added by `TunRunner::start`. The builder takes the
+@@ -243,9 +243,9 @@ impl TunDevice {
+     /// `:112`). On Linux an address already there is skipped (`tun_linux.go:185`, `:194`). A
+     /// failure drops the device, and the interface with the addresses already added
+     /// goes with it.
+-    #[cfg(not(target_os = "android"))]
++    #[cfg(not(any(target_os = "android", target_env = "ohos")))]
+     pub fn create(options: &TunOptions) -> io::Result<Self> {
+-        #[cfg(target_os = "linux")]
++        #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+         match Self::build(options, true) {
+             Ok(device) => return Ok(device),
+             Err(err) => {
+@@ -255,7 +255,7 @@ impl TunDevice {
+         Self::build(options, false)
+     }
+ 
+-    #[cfg(not(target_os = "android"))]
++    #[cfg(not(any(target_os = "android", target_env = "ohos")))]
+     #[cfg_attr(
+         not(target_os = "linux"),
+         allow(unused_variables, reason = "offload is Linux-only")
+@@ -269,11 +269,11 @@ impl TunDevice {
+         // does (`tun_windows.go:155-164`).
+         #[cfg(windows)]
+         let mut builder = tun_rs::DeviceBuilder::new().mtu_v4(mtu);
+-        #[cfg(target_os = "linux")]
++        #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+         let queues = concord_common::task::runtime_workers().unwrap_or_else(|| {
+             std::thread::available_parallelism().map_or(1, std::num::NonZero::get)
+         });
+-        #[cfg(target_os = "linux")]
++        #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+         {
+             builder = builder.offload(offload).multi_queue(queues > 1);
+         }
+@@ -312,7 +312,7 @@ impl TunDevice {
+         for prefix in options.inet6_address.iter().skip(1) {
+             if let std::net::IpAddr::V6(addr) = prefix.addr() {
+                 match device.add_address_v6(addr, prefix.len()) {
+-                    #[cfg(target_os = "linux")]
++                    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+                     Err(err) if err.kind() == io::ErrorKind::AlreadyExists => {}
+                     other => other?,
+                 }
+@@ -333,7 +333,7 @@ impl TunDevice {
+             allow(unused_mut, reason = "offload is Linux-only")
+         )]
+         let mut tun = Self::wrap(device);
+-        #[cfg(target_os = "linux")]
++        #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+         if offload {
+             use std::os::fd::AsRawFd;
+ 
+@@ -343,14 +343,14 @@ impl TunDevice {
+                 tun.offload.segment_limit = crate::vnet::SEGMENT_LIMIT;
+             }
+         }
+-        #[cfg(target_os = "linux")]
++        #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+         {
+             tun.offload.queues = queues;
+         }
+         Ok(tun)
+     }
+ 
+-    #[cfg(target_os = "android")]
++    #[cfg(any(target_os = "android", target_env = "ohos"))]
+     pub fn create(_options: &TunOptions) -> io::Result<Self> {
+         Err(io::Error::new(
+             io::ErrorKind::Unsupported,
+@@ -382,15 +382,15 @@ impl TunDevice {
+                 tracing::warn!("utun pending-packet limit not set: {err}");
+             }
+         }
+-        #[cfg(not(target_os = "android"))]
++        #[cfg(not(any(target_os = "android", target_env = "ohos")))]
+         let (name, index) = (inner.name().unwrap_or_default(), inner.if_index().ok());
+-        #[cfg(target_os = "android")]
++        #[cfg(any(target_os = "android", target_env = "ohos"))]
+         let (name, index) = (String::new(), None);
+         TunDevice {
+             inner: DeviceIo::Tokio(inner),
+             name,
+             index,
+-            #[cfg(target_os = "linux")]
++            #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+             offload: linux::Offload::default(),
+         }
+     }
+diff --git a/crates/tun/src/device/queued.rs b/crates/tun/src/device/queued.rs
+index ef657c6..2124caf 100644
+--- a/crates/tun/src/device/queued.rs
++++ b/crates/tun/src/device/queued.rs
+@@ -25,7 +25,7 @@ macro_rules! queued_device {
+             };
+             let budget = ready!(tokio::task::coop::poll_proceed(cx));
+             let result = ready.write_now(|| {
+-                #[cfg(target_os = "linux")]
++                #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+                 if self.offload.vnet {
+                     let header = crate::vnet::header_for(packet, 0);
+                     let parts = [IoSlice::new(&header), IoSlice::new(packet)];
+diff --git a/crates/tun/src/lib.rs b/crates/tun/src/lib.rs
+index 752ecdd..c898e69 100644
+--- a/crates/tun/src/lib.rs
++++ b/crates/tun/src/lib.rs
+@@ -8,7 +8,7 @@ mod reactor;
+ pub mod route;
+ mod runner;
+ mod stack;
+-#[cfg(target_os = "linux")]
++#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+ mod vnet;
+ #[cfg(windows)]
+ mod wintun;
+diff --git a/crates/tun/src/runner.rs b/crates/tun/src/runner.rs
+index dc2f3c6..2922530 100644
+--- a/crates/tun/src/runner.rs
++++ b/crates/tun/src/runner.rs
+@@ -171,7 +171,7 @@ fn failed(step: StartStep, err: &io::Error) -> StartError {
+ /// first go on through netlink once it exists.
+ async fn create_device(options: &TunOptions) -> io::Result<TunDevice> {
+     let device = TunDevice::create(options)?;
+-    #[cfg(target_os = "linux")]
++    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+     {
+         let index = device
+             .index()
+diff --git a/vendor/mio/src/sys/unix/selector/epoll.rs b/vendor/mio/src/sys/unix/selector/epoll.rs
+index 8475c6b..35f8d51 100644
+--- a/vendor/mio/src/sys/unix/selector/epoll.rs
++++ b/vendor/mio/src/sys/unix/selector/epoll.rs
+@@ -16,7 +16,7 @@ cfg_io_source! {
+ // waited for the 30 ms that `epoll_wait`'s rounded-up milliseconds give. After ENOSYS (older kernel) or EPERM (a
+ // seccomp filter) every wait falls back to `epoll_wait`. Android keeps `epoll_wait`: its app seccomp policy can
+ // kill a process for a syscall bionic does not expose.
+-#[cfg(target_os = "linux")]
++#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+ mod pwait2 {
+     use std::io;
+     use std::os::fd::{AsRawFd, OwnedFd};
+@@ -106,7 +106,7 @@ impl Selector {
+     }
+ 
+     pub fn select(&self, events: &mut Events, timeout: Option<Duration>) -> io::Result<()> {
+-        #[cfg(target_os = "linux")]
++        #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
+         if let Some(result) = timeout.and_then(|timeout| pwait2::select(&self.ep, events, timeout)) {
+             return result;
+         }

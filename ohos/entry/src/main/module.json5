@@ -1,0 +1,105 @@
+
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "phone", "tablet", "2in1"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "launchType": "singleton",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:mkclash",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:mkclash_foreground",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "continuable": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "ohos.want.action.home"
+            ]
+          },
+          {
+            "actions": ["ohos.want.action.sendData"],
+            "uris": [
+              { "scheme": "file", "utd": "general.text", "maxFileSupported": 1 },
+              { "scheme": "file", "utd": "general.hyperlink", "maxFileSupported": 1 },
+              { "scheme": "file", "utd": "general.yaml", "maxFileSupported": 1 }
+            ]
+          },
+          {
+            "actions": ["ohos.want.action.viewData"],
+            "uris": [
+              { "scheme": "file", "type": "general.yaml", "linkFeature": "FileOpen" },
+              { "scheme": "file", "type": "application/yaml", "linkFeature": "FileOpen" },
+              { "scheme": "file", "type": "application/x-yaml", "linkFeature": "FileOpen" },
+              { "scheme": "file", "type": "text/yaml", "linkFeature": "FileOpen" },
+              { "scheme": "file", "type": "general.plain-text", "linkFeature": "FileOpen" }
+            ]
+          },
+          {
+            "entities": ["entity.system.browsable"],
+            "actions": ["ohos.want.action.viewData"],
+            "uris": [
+              { "scheme": "mkclash", "host": "open" },
+              { "scheme": "mkclash", "host": "install-config" },
+              { "scheme": "clash", "host": "install-config" },
+              { "scheme": "clashmeta", "host": "install-config" },
+              { "scheme": "flclash", "host": "install-config" }
+            ]
+          }
+        ]
+      }
+    ],
+    "extensionAbilities": [
+      {
+        "name": "StatusForm",
+        "srcEntry": "./ets/entryability/StatusForm.ets",
+        "type": "form",
+        "exported": false,
+        "metadata": [
+          { "name": "ohos.extension.form", "resource": "$profile:mk_forms" }
+        ]
+      },
+      {
+        "name": "MKClashVpn",
+        "srcEntry": "./ets/vpn/MKClashVpn.ets",
+        "type": "vpn",
+        "exported": false
+      }
+    ],
+    "requestPermissions": [
+      {"name": "ohos.permission.INTERNET"},
+      {"name": "ohos.permission.GET_NETWORK_INFO"},
+      {"name": "ohos.permission.SET_NETWORK_INFO"},
+      {"name": "ohos.permission.SET_ABILITY_INSTANCE_INFO"},
+      {"name": "ohos.permission.KNOCK_COLLABORATION"},
+      {
+        "name": "ohos.permission.DISTRIBUTED_DATASYNC",
+        "reason": "$string:devices_reason",
+        "usedScene": { "abilities": ["EntryAbility"], "when": "inuse" }
+      },
+      {
+        "name": "ohos.permission.READ_PASTEBOARD",
+        "reason": "$string:pasteboard_reason",
+        "usedScene": {
+          "abilities": ["EntryAbility"],
+          "when": "inuse"
+        }
+      }
+    ]
+  }
+}

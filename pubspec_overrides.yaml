@@ -1,0 +1,21 @@
+dependency_overrides:
+  material_ui:
+    path: .local/cpf/packages/material_ui
+  cupertino_ui:
+    path: .local/cpf/packages/cupertino_ui
+  path_provider:
+    path: .local/cpf/packages/path_provider/path_provider
+  path_provider_ohos:
+    path: .local/cpf/packages/path_provider/path_provider_ohos
+  shared_preferences:
+    path: .local/cpf/packages/shared_preferences/shared_preferences
+  shared_preferences_ohos:
+    path: .local/cpf/packages/shared_preferences/shared_preferences_ohos
+  image_picker:
+    path: .local/cpf/packages/image_picker/image_picker
+  image_picker_ohos:
+    path: .local/cpf/packages/image_picker/image_picker_ohos
+  url_launcher:
+    path: .local/cpf/packages/url_launcher/url_launcher
+  url_launcher_ohos:
+    path: .local/cpf/packages/url_launcher/url_launcher_ohos

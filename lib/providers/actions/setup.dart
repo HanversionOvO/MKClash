@@ -39,7 +39,26 @@ class SetupAction extends _$SetupAction
   var _pendingForceApply = false;
 
   @override
-  void build() {}
+  void build() {
+    if (!system.isOhos) return;
+    final host = _core.ohosCore;
+    if (host == null) return;
+    host.settings = () =>
+        (ref.read(setupParamsProvider), ref.read(updateParamsProvider));
+    final vpn = host.vpn;
+    vpn.onRevoked = () {
+      if (ref.mounted) unawaited(globalState.safeRun(() => setRunning(false)));
+    };
+    ref.onDispose(() {
+      host.settings = null;
+      vpn.onRevoked = null;
+    });
+    ref.listen(vpnSettingProvider, (previous, next) {
+      if (previous != next && _confirmedStart != null) {
+        unawaited(globalState.safeRun(() => setRunning(true)));
+      }
+    });
+  }
 
   Future<bool> fullSetup() async {
     ref.read(proxiesActionProvider.notifier).cancelDelayTests();
@@ -84,8 +103,40 @@ class SetupAction extends _$SetupAction
   Future<int?> restoreService(bool autoRun) => Future.value(autoRun ? 0 : null);
 
   @protected
-  Future<void> setListening(bool on) =>
-      on ? _core.api.startEngine() : _core.api.stopEngine();
+  Future<void> setListening(bool on) async {
+    final vpn = _core.ohosCore?.vpn;
+    if (vpn != null) {
+      if (on) {
+        final options = await ref.read(vpnOptionsProvider.future);
+        if (options.enable) {
+          try {
+            await vpn.start(options);
+          } catch (_) {
+            _confirm(null);
+            rethrow;
+          }
+          return;
+        }
+      }
+      if (vpn.hasSession) {
+        if (kDebugMode && vpn.active) {
+          try {
+            final stats = await _core.api.stats(view: StatsView.detail);
+            debugPrint(
+              'MKClash: TUN rx=${stats.tun?.rxPackets} dns=${stats.tun?.dnsHijacked} tcp=${stats.tun?.tcpAccepted} udp=${stats.tun?.udpPackets}',
+            );
+          } catch (_) {}
+        }
+        await vpn.stop();
+        if (!on) return;
+      }
+    }
+    if (on) {
+      await _core.api.startEngine();
+    } else {
+      await _core.api.stopEngine();
+    }
+  }
 
   @override
   _RunMark get _runMark {
@@ -232,7 +283,10 @@ class SetupAction extends _$SetupAction
 
   Future<bool> _run(_RunRequest request, {bool initialize = false}) {
     _beginRun(request);
-    if (!request.running) return _stop(request);
+    if (!request.running) {
+      if (system.isOhos) unawaited(_core.ohosCore?.vpn.cancelPending());
+      return _stop(request);
+    }
     if (_preparing case final task?) {
       task.target = request;
       return Future.value(true);
@@ -246,7 +300,9 @@ class SetupAction extends _$SetupAction
     _restoring = null;
     _latestRunRequest = run;
     _resumeOnRestart = false;
-    if (_dispatch.endsWithCore) _setLocalRunning(run.running);
+    if (_dispatch.endsWithCore && (!system.isOhos || !run.running)) {
+      _setLocalRunning(run.running);
+    }
     return run;
   }
 

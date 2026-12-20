@@ -8,6 +8,7 @@ import 'package:fl_clash/views/about.dart';
 import 'package:fl_clash/views/access.dart';
 import 'package:fl_clash/views/backup_and_restore.dart';
 import 'package:fl_clash/views/config/general.dart';
+import 'package:fl_clash/views/harmony.dart';
 import 'package:fl_clash/views/hotkey.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
@@ -67,7 +68,13 @@ class _ToolViewState extends ConsumerState<ToolsView> {
         const _LocaleItem(),
         const _ThemeItem(),
         if (system.isDesktop) const _HotkeyItem(),
-        if (system.isAndroid) const _AccessItem(),
+        if (system.isAndroid || system.isOhos) const _AccessItem(),
+        if (system.isOhos)
+          ListItem.open(
+            leading: const GlyphIcon(AppGlyphs.devices),
+            title: Text(context.appLocalizations.mkDevices),
+            widget: const HarmonyDevicesView(),
+          ),
         const _BackupItem(),
         const _AdvancedConfigItem(),
         const _GeneralItem(),
@@ -193,7 +200,7 @@ class _AccessItem extends StatelessWidget {
     return ListItem.open(
       leading: const GlyphIcon(AppGlyphs.appsList),
       title: Text(context.appLocalizations.accessControl),
-      widget: const AccessView(),
+      widget: system.isOhos ? const HarmonyAccessView() : const AccessView(),
     );
   }
 }

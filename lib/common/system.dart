@@ -25,6 +25,8 @@ class System {
     return _instance!;
   }
 
+  bool get isOhos => Platform.operatingSystem == 'ohos';
+
   bool get isDesktop => isWindows || isMacOS || isLinux;
 
   bool get isWindows => Platform.isWindows;
@@ -121,7 +123,7 @@ class System {
   }
 
   Future<void> exit() async {
-    if (system.isAndroid) {
+    if (system.isAndroid || system.isOhos) {
       await SystemNavigator.pop();
     }
   }

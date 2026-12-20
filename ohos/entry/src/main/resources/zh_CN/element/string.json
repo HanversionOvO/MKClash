@@ -1,0 +1,40 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "MKClash"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "MKClash"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "MKClash"
+    },
+    {
+      "name": "pasteboard_reason",
+      "value": "仅在你粘贴时读取剪贴板中的文本，用于填写订阅地址、配置和其他输入框。"
+    },
+    {
+      "name": "devices_reason",
+      "value": "查找可信设备，经你同意后共享 MKClash 的运行状态。"
+    },
+    {
+      "name": "card_desc",
+      "value": "查看本机代理状态，快速进入配置或代理页面。"
+    },
+    {
+      "name": "card_open",
+      "value": "打开查看"
+    },
+    {
+      "name": "card_profiles",
+      "value": "配置"
+    },
+    {
+      "name": "card_proxies",
+      "value": "代理"
+    }
+  ]
+}

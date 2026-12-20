@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "MKClash Flutter host and HarmonyOS extensions",
+  "main": "",
+  "author": "HanversionOvO",
+  "license": "GPL-3.0",
+  "dependencies": { "libvpn_pipe.so": "file:./src/main/cpp/types/libvpn_pipe" }
+}

@@ -70,7 +70,7 @@ void main() {
 
   test('CI runs the unit tests of every Android module that has them', () {
     final workflow =
-        loadYaml(File('.github/workflows/build.yaml').readAsStringSync())
+        loadYaml(File('tool/upstream/workflows/build.yaml').readAsStringSync())
             as YamlMap;
     final gradlew = (workflow['jobs']['android']['steps'] as YamlList)
         .cast<YamlMap>()

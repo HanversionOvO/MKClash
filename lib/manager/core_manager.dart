@@ -31,6 +31,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
 
   final _feeds = <String, StreamSubscription<Object?>>{};
   StreamSubscription<String>? _crashes;
+  StreamSubscription<void>? _sessions;
   ProviderSubscription<ConfigPatch>? _edits;
   bool _away = false;
   var _shownSince = 0;
@@ -46,6 +47,14 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
     super.initState();
     _demand.addListener(_syncConnectionCounters);
     _crashes = _core.crashes.listen(_onCrash);
+    if (system.isOhos) _watchVpnNotification();
+    _sessions = _core.ohosCore?.sessions.listen((_) {
+      if (mounted && ref.read(coreStatusProvider) == CoreStatus.connected) {
+        ref.read(connectionBookProvider).clear();
+        ref.read(requestsProvider.notifier).closeAll();
+        _openFeeds();
+      }
+    });
     ref.read(updatingActionProvider.notifier);
     // A rejected profile stays selected on purpose: silently reverting to
     // the previous one hides the error and looks like the switch was lost.
@@ -127,6 +136,32 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
       }
       _syncUsage();
     }, fireImmediately: true);
+  }
+
+  void _watchVpnNotification() {
+    final vpn = _core.ohosCore?.vpn;
+    if (vpn == null) return;
+    void syncNotification() {
+      final preferences = ref.read(appSettingProvider);
+      final strings = currentAppLocalizations;
+      vpn.configureNotification(
+        title: strings.vpnConnected,
+        stopText: preferences.showNotificationStopAction
+            ? strings.disconnectVpn
+            : '',
+        onlyProxy: preferences.onlyStatisticsProxy,
+      );
+    }
+
+    ref.listenManual(loadedLocaleProvider, (_, _) => syncNotification());
+    ref.listenManual(
+      appSettingProvider.select(
+        (state) =>
+            (state.showNotificationStopAction, state.onlyStatisticsProxy),
+      ),
+      (_, _) => syncNotification(),
+      fireImmediately: true,
+    );
   }
 
   /// The Android service takes by its own clock, so the app runs no timer
@@ -262,6 +297,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
   void dispose() {
     _demand.removeListener(_syncConnectionCounters);
     unawaited(_crashes?.cancel());
+    unawaited(_sessions?.cancel());
     _closeFeeds();
     _usageTimer?.cancel();
     debouncer.cancel(FunctionTag.configWarnings);

@@ -1,0 +1,24 @@
+{
+  "forms": [
+    {
+      "name": "McStatus",
+      "displayName": "$string:EntryAbility_label",
+      "description": "$string:card_desc",
+      "src": "./ets/widget/StatusCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDefault": true,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2",
+        "2*4"
+      ]
+    }
+  ]
+}

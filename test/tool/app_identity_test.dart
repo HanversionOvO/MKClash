@@ -9,7 +9,29 @@ String _read(String path) => File(path).readAsStringSync();
 YamlMap _yaml(String path) => loadYaml(_read(path)) as YamlMap;
 
 void main() {
-  test('the app keeps its name', () {
+  test('HarmonyOS uses the MKClash name and shared layered launcher icon', () {
+    expect(appDisplayName, 'MKClash');
+    final app = _yaml('ohos/AppScope/app.json5')['app'];
+    final module = _yaml('ohos/entry/src/main/module.json5')['module'];
+    final entry = (module['abilities'] as YamlList).single;
+    expect(app['bundleName'], 'com.mikannqaq.mkclash');
+    expect(app['icon'], r'$media:mkclash');
+    expect(entry['icon'], app['icon']);
+    const base = 'ohos/AppScope/resources/base';
+    final strings = _yaml('$base/element/string.json')['string'] as YamlList;
+    expect(
+      strings.singleWhere((item) => item['name'] == 'app_name')['value'],
+      appDisplayName,
+    );
+    final layers = _yaml('$base/media/mkclash.json')['layered-image'];
+    expect(entry['startWindowIcon'], layers['foreground']);
+    for (final layer in ['foreground', 'background']) {
+      final file = (layers[layer] as String).split(':').last;
+      expect(File('$base/media/$file.png').existsSync(), isTrue);
+    }
+  });
+
+  test('desktop packaging keeps the original binary identity', () {
     expect(appName, 'FlClash');
     final installer = _yaml('windows/packaging/exe/make_config.yaml');
     expect(

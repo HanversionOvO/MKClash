@@ -11,6 +11,8 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
 
+import 'ohos.dart';
+
 /// The lifecycle of the Core and its [api], with the few operations that
 /// compose several calls or turn app models into API arguments.
 extension type CoreController._(CoreBackend _backend) implements CoreBackend {
@@ -18,7 +20,11 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
 
   factory CoreController() {
     return _instance ??= CoreController._(
-      system.isAndroid ? coreLib! : coreService!,
+      system.isOhos
+          ? OhosCore()
+          : system.isAndroid
+          ? coreLib!
+          : coreService!,
     );
   }
 
@@ -65,6 +71,11 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
     }
   }
 
+  OhosCore? get ohosCore => switch (_backend) {
+    final OhosCore core => core,
+    _ => null,
+  };
+
   Service? get androidService => switch (_backend) {
     final CoreLib lib => lib.androidService,
     _ => null,
@@ -74,6 +85,7 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
     await ensureHomeDir();
     await initGeo();
     await api.init(home: await appPath.homeDirPath, sdkInt: version);
+    ohosCore?.sdkVersion = version;
   }
 
   /// An age-encrypted config is rewritten in place into its plaintext, and a
@@ -175,9 +187,11 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
       host: params.host,
       generation: generation,
     );
-    if (preloadInvoke == null) {
+    if (preloadInvoke == null || system.isOhos) {
       await apply;
+      ohosCore?.profile = params;
       onApplied?.call();
+      await preloadInvoke?.call();
       return;
     }
     try {

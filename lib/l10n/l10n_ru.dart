@@ -420,10 +420,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.';
+      'Чтобы получить ссылку с телефона, MKClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.';
 
   @override
-  String get sendFromPhonePageTitle => 'Отправить ссылку в FlClash';
+  String get sendFromPhonePageTitle => 'Отправить ссылку в MKClash';
 
   @override
   String get sendFromPhonePageHint => 'Ссылка на подписку или ссылка на прокси';
@@ -440,7 +440,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareQrcodeTip =>
-      'Отсканируйте в FlClash на другом устройстве, чтобы импортировать этот профиль.';
+      'Отсканируйте в MKClash на другом устройстве, чтобы импортировать этот профиль.';
 
   @override
   String get qrcodeTooLongTip =>
@@ -516,7 +516,23 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get project => 'Проект';
+  String get project => 'Страница проекта';
+
+  @override
+  String get reportIssue => 'Сообщить о проблеме';
+
+  @override
+  String get updateSource => 'Источник обновлений';
+
+  @override
+  String get viewReleases => 'Открыть релизы';
+
+  @override
+  String get releasesUnavailable =>
+      'Не удалось получить список публичных релизов MKClash. Проверьте соединение и доступ к репозиторию.';
+
+  @override
+  String get noProjectReleases => 'В этом канале пока нет релизов MKClash.';
 
   @override
   String get core => 'Ядро';
@@ -528,8 +544,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tabAnimation => 'Анимация вкладок';
 
   @override
-  String get desc =>
-      'Многоплатформенный прокси-клиент на основе ядра Concord: простой и удобный, с открытым исходным кодом и без рекламы.';
+  String get desc => 'Прокси-клиент для HarmonyOS на базе Flutter и Concord.';
 
   @override
   String get startVpn => 'Запуск VPN…';
@@ -1058,16 +1073,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get externalLink => 'Внешняя ссылка';
 
   @override
-  String get otherContributors => 'Другие участники';
-
-  @override
-  String get appIconDesign => 'Дизайн значка приложения';
+  String get contributors => 'Участники';
 
   @override
   String get autoCloseConnections => 'Автозакрытие соединений';
 
   @override
   String get onlyStatisticsProxy => 'Учитывать только трафик прокси';
+
+  @override
+  String get vpnNotificationSettings => 'Настройки уведомлений VPN';
+
+  @override
+  String get vpnConnected => 'VPN подключён';
+
+  @override
+  String get disconnectVpn => 'Отключить VPN';
 
   @override
   String get showNotificationStopAction => 'Кнопка остановки в уведомлении';
@@ -1369,7 +1390,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'Перед использованием FlClash («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».';
+      'Перед использованием MKClash («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».';
 
   @override
   String get disclaimerSoftwareTitle => 'Характер программы';
@@ -2529,11 +2550,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите FlClash.';
+      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите MKClash.';
 
   @override
   String get helperInsecureDirTip =>
-      'Каталог, в который копируется Helper (FlClashHelperService в Program Files), доступен для изменения другим учётным записям, поэтому службу Helper нельзя зарегистрировать. Проверьте права доступа к этому каталогу и повторите попытку.';
+      'Каталог, в который копируется Helper (MKClashHelperService в Program Files), доступен для изменения другим учётным записям, поэтому службу Helper нельзя зарегистрировать. Проверьте права доступа к этому каталогу и повторите попытку.';
 
   @override
   String get tunAuthorizationFailed =>
@@ -2544,12 +2565,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows отказалась запускать FlClashCore.exe (ошибка $code). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите FlClash в этой политике или отключите её и повторите попытку.';
+    return 'Windows отказалась запускать MKClashCore.exe (ошибка $code). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите MKClash в этой политике или отключите её и повторите попытку.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите FlClash. Повторно включить Smart App Control без переустановки Windows нельзя.';
+      'Smart App Control в Windows заблокировал неподписанный MKClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите MKClash. Повторно включить Smart App Control без переустановки Windows нельзя.';
 
   @override
   String get hideFromList => 'Скрыть из списка';
@@ -3415,7 +3436,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'При запуске FlClash произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.';
+      'При запуске MKClash произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.';
 
   @override
   String get errorDetails => 'Подробности ошибки';
@@ -4244,7 +4265,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'FlClash сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.';
+      'MKClash сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.';
 
   @override
   String get generateCertificate => 'Создать сертификат';
@@ -4254,7 +4275,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      'Новый сертификат заменит текущий; FlClash по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.';
+      'Новый сертификат заменит текущий; MKClash по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.';
 
   @override
   String get exportCertificate => 'Экспортировать сертификат';
@@ -4341,7 +4362,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «FlClash MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.';
+      'Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «MKClash MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4367,7 +4388,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return 'Старый сертификат $name всё ещё среди доверенных системных сертификатов. Разрешите FlClash доступ root в менеджере root и создайте сертификат заново или удалите там модуль «FlClash MITM CA» и перезагрузите устройство.';
+    return 'Старый сертификат $name всё ещё среди доверенных системных сертификатов. Разрешите MKClash доступ root в менеджере root и создайте сертификат заново или удалите там модуль «MKClash MITM CA» и перезагрузите устройство.';
   }
 
   @override
@@ -4393,14 +4414,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'Сертификат добавлен в систему root-модулем «FlClash MITM CA». Разрешите FlClash доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.';
+      'Сертификат добавлен в систему root-модулем «MKClash MITM CA». Разрешите MKClash доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.';
 
   @override
   String get mitmDecryptHost => 'Расшифровывать этот хост';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return 'Добавить $host в список имён хостов? FlClash сможет читать всё, что на него отправляется, включая cookie и пароли.';
+    return 'Добавить $host в список имён хостов? MKClash сможет читать всё, что на него отправляется, включая cookie и пароли.';
   }
 
   @override
@@ -4549,7 +4570,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      'Этому правилу нужны сведения об устройстве или сети, которые FlClash не может получить';
+      'Этому правилу нужны сведения об устройстве или сети, которые MKClash не может получить';
 
   @override
   String get mitmSkipRequirement =>
@@ -4557,7 +4578,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipManagedCa =>
-      'Сертификатом ЦС управляет FlClash; модуль не может его изменить';
+      'Сертификатом ЦС управляет MKClash; модуль не может его изменить';
 
   @override
   String get mitmSkipProxies =>
@@ -4565,11 +4586,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'Это функция исходного приложения, которой нет в FlClash';
+      'Это функция исходного приложения, которой нет в MKClash';
 
   @override
   String get mitmSkipReflect =>
-      'FlClash не может отправить пакеты обратно отправителю';
+      'MKClash не может отправить пакеты обратно отправителю';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -4783,7 +4804,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateRestartTip =>
-      'FlClash закроется для установки обновления и снова откроется после завершения.';
+      'MKClash закроется для установки обновления и снова откроется после завершения.';
 
   @override
   String get updateDownloadFailed => 'Не удалось загрузить обновление.';
@@ -5065,7 +5086,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tailnetStartHint =>
-      'Tailscale подключится автоматически после запуска службы FlClash.';
+      'Tailscale подключится автоматически после запуска службы MKClash.';
 
   @override
   String get tailnetRetryHint =>
@@ -5203,7 +5224,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через FlClash.';
+      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через MKClash.';
 
   @override
   String get deviceName => 'Имя устройства';
@@ -5337,4 +5358,66 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mkDevices => 'Связь с устройствами';
+
+  @override
+  String get mkDiscover => 'Найти доверенные устройства';
+
+  @override
+  String get mkDevicesInfo =>
+      'Установите MKClash на обоих устройствах. Включите Wi-Fi, Bluetooth и совместную работу. Подтвердите запрос на выбранном устройстве.';
+
+  @override
+  String get mkStatusConsent =>
+      'Передать этому устройству состояние и режим прокси один раз?';
+
+  @override
+  String get mkReadStatus => 'Посмотреть состояние';
+
+  @override
+  String get mkWaiting => 'Ожидание подтверждения…';
+
+  @override
+  String get mkUnavailable =>
+      'Проверьте связь, разрешения и версии приложений на обоих устройствах.';
+
+  @override
+  String get mkKnock => 'Сблизить телефоны';
+
+  @override
+  String get mkKnockInfo =>
+      'Подтвердите на двух телефонах и соприкоснитесь верхними торцами для однократного обмена состоянием и режимом прокси.';
+
+  @override
+  String get mkBundle => 'Имя пакета HarmonyOS';
+
+  @override
+  String get mkListHint =>
+      'Разделяйте пакеты запятыми. Включите до 256 или исключите до 255 приложений. Сохранение повторно применит настройки VPN.';
+
+  @override
+  String get mkInvalidBundle =>
+      'Проверьте имена и число пакетов. Удалите из списка сам MKClash.';
+
+  @override
+  String get mkSharedFile => 'Импортировать этот файл профиля?';
+
+  @override
+  String get mkTouchPoint => 'Точка касания';
+
+  @override
+  String get mkInvalidShare =>
+      'Отправьте одну ссылку подписки или один файл YAML.';
+
+  @override
+  String get mkRejected => 'Запрос отклонён';
+
+  @override
+  String get mkShareFile => 'Поделиться профилем';
+
+  @override
+  String get mkShareWarning =>
+      'Файл может содержать учётные данные. Передавайте его только доверенным получателям.';
 }

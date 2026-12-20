@@ -1,4 +1,4 @@
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 use super::Owner;
 use std::path::{Path, PathBuf};
 
@@ -114,7 +114,7 @@ fn flatpak_app(info: &str) -> Option<String> {
     None
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 pub fn owner(process_path: &Path, _size: u32) -> Option<Owner<()>> {
     let process_path = &std::fs::canonicalize(process_path).unwrap_or_else(|_| process_path.into());
     let flatpak = process_path
@@ -130,17 +130,17 @@ pub fn owner(process_path: &Path, _size: u32) -> Option<Owner<()>> {
     })
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 pub fn render(owner: &Owner<()>, size: u32) -> Result<Option<Vec<u8>>, String> {
     native::render(native::Icon::Entry(owner.key.clone()), size)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 pub fn render_default(size: u32) -> Result<Option<Vec<u8>>, String> {
     native::render(native::Icon::Named(GENERIC_ICON), size)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 mod native {
     use super::{flatpak_app, Entry};
     use std::ffi::{c_char, c_void, CStr, CString};

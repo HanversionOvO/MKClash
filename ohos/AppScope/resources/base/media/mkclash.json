@@ -1,0 +1,6 @@
+{
+  "layered-image": {
+    "background": "$media:mkclash_background",
+    "foreground": "$media:mkclash_foreground"
+  }
+}

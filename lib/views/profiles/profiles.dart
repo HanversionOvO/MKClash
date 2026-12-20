@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/harmony_manager.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
@@ -464,6 +465,22 @@ class ProfileItem extends ConsumerWidget {
                     data: profile.url,
                     message: appLocalizations.shareQrcodeTip,
                   );
+                },
+              ),
+            if (system.isOhos)
+              PopupMenuItem(
+                glyph: AppGlyphs.send,
+                label: appLocalizations.mkShareFile,
+                onPressed: () async {
+                  final ok = await dialogs.showMessage(
+                    title: appLocalizations.mkShareFile,
+                    message: TextSpan(text: appLocalizations.mkShareWarning),
+                  );
+                  if (ok != true) return;
+                  await globalState.safeRun(() async {
+                    final file = await profile.file;
+                    await harmonyChannel.invokeMethod<void>('share', file.path);
+                  });
                 },
               ),
             PopupMenuItem(

@@ -13,9 +13,11 @@ enum SupportPlatform {
   Windows,
   MacOS,
   Linux,
+  Ohos,
   Android;
 
   static SupportPlatform get currentPlatform {
+    if (system.isOhos) return SupportPlatform.Ohos;
     if (system.isWindows) {
       return SupportPlatform.Windows;
     } else if (system.isMacOS) {
@@ -457,7 +459,7 @@ enum DashboardWidget {
   currentOutbound,
   networkSpeed,
   outboundMode,
-  vpnButton(platforms: [SupportPlatform.Android]),
+  vpnButton(platforms: [SupportPlatform.Android, SupportPlatform.Ohos]),
   networkTakeover(platforms: desktopPlatforms),
   serviceStatus,
   profiles,

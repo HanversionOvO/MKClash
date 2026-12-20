@@ -304,7 +304,7 @@ mod tests {
         server.close();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
     #[test]
     fn a_connection_reports_the_peer_process() {
         let (_directory, path) = socket_path();

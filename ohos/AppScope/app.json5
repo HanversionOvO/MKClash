@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.mikannqaq.mkclash",
+    "vendor": "MKClash",
+    "versionCode": 2026122001,
+    "versionName": "1.0.0",
+    "icon": "$media:mkclash",
+    "label": "$string:app_name"
+  }
+}

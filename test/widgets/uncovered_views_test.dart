@@ -146,8 +146,8 @@ void main() {
     // AboutView reads globalState.packageInfo, which only the real app bootstrap
     // populates.
     globalState.packageInfo = PackageInfo(
-      appName: 'FlClash',
-      packageName: 'com.follow.clash',
+      appName: 'MKClash',
+      packageName: 'com.mikannqaq.mkclash',
       version: '0.0.0',
       buildNumber: '1',
     );
@@ -264,7 +264,21 @@ void main() {
     await tester.pump();
 
     expect(find.byType(AboutView), findsOneWidget);
-    expect(find.text('Telegram'), findsOneWidget);
+    expect(find.text('MKClash'), findsOneWidget);
+    expect(find.text('v0.0.0'), findsOneWidget);
+    expect(find.text('HanversionOvO/MKClash'), findsOneWidget);
+    expect(
+      find.text('HanversionOvO/MKClash · GitHub Releases'),
+      findsOneWidget,
+    );
+    expect(find.text('GitHub Issues'), findsOneWidget);
+    expect(find.text(currentAppLocalizations.contributors), findsOneWidget);
+    expect(find.text('MikannQAQ'), findsOneWidget);
+    expect(find.text('@HanversionOvO'), findsOneWidget);
+    expect(find.text('concord-net · GitHub'), findsNothing);
+    expect(find.text('github.com/concord-net/concord'), findsNothing);
+    expect(find.text('github.com/chen08209/prism_ui'), findsNothing);
+    expect(find.text('Telegram'), findsNothing);
     final neutralPlate = find.ancestor(
       of: find.byGlyph(AppGlyphs.code),
       matching: find.byWidgetPredicate(
@@ -279,8 +293,8 @@ void main() {
         .read(themeSettingProvider.notifier)
         .update((state) => state.copyWith(filledPrefixIcons: true));
     await tester.pump();
-    expect(find.byType(GlyphBadge), findsNWidgets(6));
-    expectVariedGlyphSections([4]);
+    expect(find.byType(GlyphBadge), findsNWidgets(5));
+    expectVariedGlyphSections([3]);
     final hero = find.byWidgetPredicate(
       (widget) => widget.runtimeType.toString() == '_AboutHero',
     );

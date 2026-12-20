@@ -6,8 +6,10 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/window.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/l10n/l10n.dart';
+import 'package:fl_clash/manager/harmony_manager.dart';
 import 'package:fl_clash/manager/hotkey_manager.dart';
 import 'package:fl_clash/manager/manager.dart';
+import 'package:fl_clash/manager/ohos_window_manager.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
@@ -28,6 +30,8 @@ Widget buildManagerStack({
 }) {
   final platformApp = isDesktop
       ? WindowHeaderContainer(child: child)
+      : system.isOhos
+      ? child
       : VpnManager(child: child);
   final state = AppStateManager(
     child: CoreManager(
@@ -44,6 +48,8 @@ Widget buildManagerStack({
             child: HotKeyManager(child: ProxyManager(child: state)),
           ),
         )
+      : system.isOhos
+      ? OhosWindowManager(child: HarmonyManager(child: state))
       : AndroidManager(child: state);
   return AppEnvManager(
     child: LocaleManager(child: ThemeManager(child: platformState)),
@@ -109,10 +115,8 @@ class ApplicationState extends ConsumerState<Application> {
           ],
         ),
       );
-      if (res != true) return;
-      unawaited(
-        ref.read(profilesActionProvider.notifier).addProfileFromLink(url),
-      );
+      if (res != true || !mounted) return;
+      await ref.read(profilesActionProvider.notifier).addProfileFromLink(url);
     });
   }
 
@@ -130,7 +134,9 @@ class ApplicationState extends ConsumerState<Application> {
     commonPrint.log(
       'connectivityChanged wifi: ${state.wifi} vpn: ${state.vpn}',
     );
-    unawaited(ref.read(systemActionProvider.notifier).updateLocalIp());
+    if (!system.isOhos) {
+      unawaited(ref.read(systemActionProvider.notifier).updateLocalIp());
+    }
     final hasVpn = state.vpn;
     if (_preHasVpn == hasVpn) {
       ref.read(routeTrackerProvider.notifier).bumpHostEpoch();
@@ -172,7 +178,7 @@ class ApplicationState extends ConsumerState<Application> {
               child: child!,
             );
           },
-          title: appName,
+          title: appDisplayName,
           locale: getLocaleForString(locale),
           supportedLocales: AppLocalizations.supportedLocales,
           themeMode: themeProps.themeMode,

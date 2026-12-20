@@ -47,7 +47,8 @@ app.*.map.json
 .claude/worktrees/
 
 # Documentation (generated/planning artifacts)
-docs/
+/docs/*
+!/docs/*.md
 
 
 # Android Studio will place build artifacts here
@@ -81,3 +82,20 @@ devtools_options.yaml
 .fvmrc
 /coverage/lcov.info
 
+
+# Local toolchains and signing configuration
+/.local/
+/ohos/build-profile.json5
+/ohos/local.properties
+/ohos/.deveco-cli/
+/ohos/**/*.hap
+/ohos/**/*.app
+/ohos/**/*.p7b
+/ohos/**/*.p12
+/ohos/**/*.pfx
+/ohos/**/*.cer
+/ohos/**/*.keystore
+/ohos/**/*.jks
+/ohos/**/*.csr
+/ohos/**/*.key
+/ohos/**/signingConfigs/

@@ -105,7 +105,7 @@ fn forward_events() {
 
 // The X11 backend spawns its own thread and reports a missing display only
 // there, so a Wayland session without XWayland would otherwise look registered.
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 fn ensure_display() -> Result<(), String> {
     match std::env::var_os("DISPLAY") {
         Some(display) if !display.is_empty() => Ok(()),
@@ -113,7 +113,7 @@ fn ensure_display() -> Result<(), String> {
     }
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(all(target_os = "linux", not(target_env = "ohos"))))]
 fn ensure_display() -> Result<(), String> {
     Ok(())
 }

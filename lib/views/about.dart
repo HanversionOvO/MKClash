@@ -11,21 +11,8 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-@immutable
-class Contributor {
-  final String avatar;
-  final String name;
-
-  const Contributor({required this.avatar, required this.name});
-}
-
 class AboutView extends ConsumerWidget {
   const AboutView({super.key});
-
-  static const _contributors = [
-    Contributor(avatar: 'assets/images/avatar/june2.jpg', name: 'June2'),
-    Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
-  ];
 
   Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
     final outcome = await ref
@@ -53,6 +40,45 @@ class AboutView extends ConsumerWidget {
     );
   }
 
+  Widget _buildUpdateSection(
+    BuildContext context,
+    Widget Function(Glyph) buildLeading,
+    double? badgeRowHeight,
+  ) {
+    final appLocalizations = context.appLocalizations;
+    return generateSection(
+      title: appLocalizations.update,
+      items: [
+        _buildLinkItem(
+          leading: buildLeading(AppGlyphs.link),
+          title: appLocalizations.updateSource,
+          url: releasesUrl,
+          label: '$repository · GitHub Releases',
+        ),
+        ConfigToggleItem(
+          leading: buildLeading(AppGlyphs.autoCheckUpdate),
+          minHeight: badgeRowHeight,
+          title: (l) => l.autoCheckUpdate,
+          selector: appSettingProvider.select((state) => state.autoCheckUpdate),
+          onChanged: (ref, value) => ref
+              .read(appSettingProvider.notifier)
+              .update((state) => state.copyWith(autoCheckUpdate: value)),
+        ),
+        ConfigOptionsItem<UpdateChannel>(
+          leading: buildLeading(AppGlyphs.updateChannel),
+          minHeight: badgeRowHeight,
+          title: (l) => l.updateChannel,
+          options: UpdateChannel.values,
+          textBuilder: (channel) => channel.label,
+          selector: appSettingProvider.select((state) => state.updateChannel),
+          onChanged: (ref, value) => ref
+              .read(appSettingProvider.notifier)
+              .update((state) => state.copyWith(updateChannel: value)),
+        ),
+      ],
+    );
+  }
+
   Widget _buildMoreSection(
     BuildContext context,
     Widget Function(Glyph) buildLeading,
@@ -64,26 +90,14 @@ class AboutView extends ConsumerWidget {
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.code),
           title: appLocalizations.project,
-          url: 'https://github.com/$repository',
-          label: 'github.com/$repository',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.cpu),
-          title: appLocalizations.core,
-          url: 'https://github.com/concord-net/concord',
-          label: 'github.com/concord-net/concord',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.layers),
-          title: appLocalizations.ui,
-          url: 'https://github.com/chen08209/prism_ui',
-          label: 'github.com/chen08209/prism_ui',
+          url: projectUrl,
+          label: repository,
         ),
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.send),
-          title: 'Telegram',
-          url: 'https://t.me/FlClash',
-          label: 't.me/FlClash',
+          title: appLocalizations.reportIssue,
+          url: '$projectUrl/issues',
+          label: 'GitHub Issues',
         ),
       ],
     );
@@ -151,59 +165,25 @@ class AboutView extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 8),
-          generateSection(
-            title: appLocalizations.update,
-            items: [
-              ConfigToggleItem(
-                leading: buildLeading(AppGlyphs.autoCheckUpdate),
-                minHeight: badgeRowHeight,
-                title: (l) => l.autoCheckUpdate,
-                selector: appSettingProvider.select(
-                  (state) => state.autoCheckUpdate,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(autoCheckUpdate: value)),
-              ),
-              ConfigOptionsItem<UpdateChannel>(
-                leading: buildLeading(AppGlyphs.updateChannel),
-                minHeight: badgeRowHeight,
-                title: (l) => l.updateChannel,
-                options: UpdateChannel.values,
-                textBuilder: (channel) => channel.label,
-                selector: appSettingProvider.select(
-                  (state) => state.updateChannel,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(updateChannel: value)),
-              ),
-            ],
-          ),
+          _buildUpdateSection(context, buildLeading, badgeRowHeight),
           _buildMoreSection(context, buildLeading),
           generateSection(
-            title: appLocalizations.otherContributors,
+            title: appLocalizations.contributors,
             items: [
-              for (final contributor in _contributors)
-                ListItem(
-                  leading: Container(
+              _buildLinkItem(
+                leading: const ClipOval(
+                  child: Image(
+                    image: AssetImage('assets/images/avatar/hanversionovo.jpg'),
                     width: 40,
                     height: 40,
-                    foregroundDecoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage(contributor.avatar),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: context.colorScheme.primaryContainer,
-                    ),
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true,
                   ),
-                  title: Text(contributor.name),
-                  subtitle: Text(appLocalizations.appIconDesign),
                 ),
+                title: 'MikannQAQ',
+                label: '@$projectOwner',
+                url: 'https://github.com/$projectOwner',
+              ),
             ],
           ),
         ],
@@ -222,7 +202,6 @@ class _AboutHero extends StatelessWidget {
   });
 
   static const _logoSize = 96.0;
-  static const _logoInset = 14.0;
 
   @override
   Widget build(BuildContext context) {
@@ -234,24 +213,21 @@ class _AboutHero extends StatelessWidget {
         children: [
           _DeveloperModeDetector(
             onEnterDeveloperMode: onEnterDeveloperMode,
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                color: context.raisedSurfaceLevel.colorOf(colorScheme),
+            child: ClipPath(
+              clipper: ShapeBorderClipper(
                 shape: AppShape.all(AppCorner.fit(_logoSize)),
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(_logoInset),
-                child: Image.asset(
-                  'assets/images/icon.png',
-                  width: _logoSize - _logoInset * 2,
-                  height: _logoSize - _logoInset * 2,
-                ),
+              child: Image.asset(
+                'assets/images/icon.png',
+                width: _logoSize,
+                height: _logoSize,
+                excludeFromSemantics: true,
               ),
             ),
           ),
           const SizedBox(height: 20),
           Text(
-            appName,
+            appDisplayName,
             style: AppTextStyle.title2.of(context, emphasized: true),
           ),
           const SizedBox(height: 10),
@@ -261,7 +237,12 @@ class _AboutHero extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               _Pill(
-                label: installedVersionLabel(globalState.packageInfo.version),
+                label: installedVersionLabel(
+                  globalState.packageInfo.version,
+                  buildNumber: system.isOhos
+                      ? globalState.packageInfo.buildNumber
+                      : null,
+                ),
                 color: colorScheme.primary,
                 foregroundColor: colorScheme.onPrimary,
               ),

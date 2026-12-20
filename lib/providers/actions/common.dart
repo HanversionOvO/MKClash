@@ -8,6 +8,12 @@ class CommonAction extends _$CommonAction {
 
   @override
   void build() {
+    if (system.isOhos) {
+      final sessions = _core.ohosCore?.sessions.listen(
+        (_) => _syncTrafficFeed(),
+      );
+      ref.onDispose(() => sessions?.cancel());
+    }
     ref.onDispose(() => _trafficSubscription?.cancel());
     ref.listen(coreStatusProvider, (_, _) => _syncTrafficFeed());
     ref.listen(

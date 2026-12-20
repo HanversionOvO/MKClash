@@ -39,7 +39,11 @@ void main() {
         });
       };
       try {
-        await RustLib.init();
+        await RustLib.init(
+          externalLibrary: system.isOhos
+              ? ExternalLibrary.open('librust_api.so')
+              : null,
+        );
         final version = await system.init(() => app!.getDeviceInfo());
         final container = await bootstrap.init(version);
         await FlClashHttpOverrides.trustCoreRoots();
@@ -64,7 +68,8 @@ void main() {
 
 @visibleForTesting
 Widget buildAppRoot(ProviderContainer container) {
-  if (defaultTargetPlatform == TargetPlatform.android ||
+  if (system.isOhos ||
+      defaultTargetPlatform == TargetPlatform.android ||
       defaultTargetPlatform == TargetPlatform.iOS) {
     final dispatcher = WidgetsBinding.instance.platformDispatcher;
     final view = dispatcher.implicitView ?? dispatcher.views.firstOrNull;

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/plugins/ohos_network.dart';
 import 'package:fl_clash/plugins/wifi_ssid.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
@@ -42,9 +43,7 @@ class _ConnectivityManagerState extends ConsumerState<ConnectivityManager> {
   @override
   void initState() {
     super.initState();
-    final stream =
-        widget.connectivityStream ??
-        (system.isAndroid ? app!.networkChanges : networkChanges());
+    final stream = widget.connectivityStream ?? _platformChanges();
     subscription = stream.listen(_handleResults);
     ref.listenManual(excludeSSIDsProvider.select((state) => state.isNotEmpty), (
       previous,
@@ -64,6 +63,15 @@ class _ConnectivityManagerState extends ConsumerState<ConnectivityManager> {
         }
       },
     );
+  }
+
+  Stream<NetworkState> _platformChanges() {
+    if (system.isOhos) {
+      return ohosNetworkChanges((address) {
+        if (mounted) ref.read(localIpProvider.notifier).value = address;
+      });
+    }
+    return system.isAndroid ? app!.networkChanges : networkChanges();
   }
 
   void _handleResults(NetworkState state) {

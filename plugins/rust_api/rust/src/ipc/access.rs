@@ -5,7 +5,7 @@ use std::io;
 /// Linux carries an `fchmod` on the unbound socket over to the file `bind`
 /// creates; other Unixes reject it and get `restrict_socket` after `bind`.
 pub fn owner_only(options: ListenerOptions<'_>) -> io::Result<ListenerOptions<'_>> {
-    #[cfg(target_os = "linux")]
+    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
     {
         use interprocess::os::unix::local_socket::ListenerOptionsExt as _;
 
@@ -17,7 +17,7 @@ pub fn owner_only(options: ListenerOptions<'_>) -> io::Result<ListenerOptions<'_
 
         Ok(options.security_descriptor(windows_owner_sd()?))
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(not(any(all(target_os = "linux", not(target_env = "ohos")), windows)))]
     {
         Ok(options)
     }

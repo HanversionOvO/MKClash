@@ -17,6 +17,25 @@ import 'window.dart';
 /// Past about 40 rows macOS scrolls a menu; 100 is a submenu's usable limit.
 const trayGroupItemLimit = 100;
 
+String? trayDelayText(int? delay) {
+  if (delay == null) return null;
+  return delay > 0
+      ? '$delay'
+      : delayFailureText(delay, currentAppLocalizations);
+}
+
+List<String> trayProxyNames(Group group, String? selectedName, int limit) {
+  final proxies = group.all;
+  final names = [for (final proxy in proxies.take(limit)) proxy.name];
+  if (proxies.length > limit &&
+      selectedName != null &&
+      !names.contains(selectedName) &&
+      proxies.any((proxy) => proxy.name == selectedName)) {
+    names.insert(0, selectedName);
+  }
+  return names;
+}
+
 class AppTray implements TrayPort {
   static AppTray? _instance;
 
@@ -241,15 +260,6 @@ class AppTray implements TrayPort {
     ).text(hotKey.modifiers, key);
   }
 
-  String? _delayText(int? delay) {
-    if (delay == null) {
-      return null;
-    }
-    return delay > 0
-        ? '$delay'
-        : delayFailureText(delay, currentAppLocalizations);
-  }
-
   List<TrayMenuItem> _buildGroupMenu({
     required TrayState trayState,
     required ProviderReader read,
@@ -294,34 +304,24 @@ class AppTray implements TrayPort {
     required void Function(String proxyName) onSelected,
     required VoidCallback onShowAll,
   }) {
-    final proxies = group.all;
-    final truncated = proxies.length > trayGroupItemLimit;
-    final shown = truncated ? proxies.sublist(0, trayGroupItemLimit) : proxies;
-    final pinned =
-        truncated &&
-            selectedName != null &&
-            !shown.any((proxy) => proxy.name == selectedName) &&
-            proxies.any((proxy) => proxy.name == selectedName)
-        ? selectedName
-        : null;
+    final names = trayProxyNames(group, selectedName, trayGroupItemLimit);
     TrayMenuCheckbox proxyItem(String name) => TrayMenuCheckbox(
       label: name,
       checked: selectedName == name,
-      detail: _delayText(delays[name]),
+      detail: trayDelayText(delays[name]),
       onSelected: () {
         onSelected(name);
       },
     );
     return TrayMenuSubmenu(
       label: group.name,
-      detail: _delayText(delays[selectedName]),
+      detail: trayDelayText(delays[selectedName]),
       items: [
-        if (pinned != null) proxyItem(pinned),
-        for (final proxy in shown) proxyItem(proxy.name),
-        if (truncated) ...[
+        for (final name in names) proxyItem(name),
+        if (group.all.length > trayGroupItemLimit) ...[
           const TrayMenuSeparator(),
           TrayMenuAction(
-            label: currentAppLocalizations.viewAllInApp(proxies.length),
+            label: currentAppLocalizations.viewAllInApp(group.all.length),
             onSelected: onShowAll,
           ),
         ],

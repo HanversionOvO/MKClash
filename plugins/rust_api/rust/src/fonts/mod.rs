@@ -1,7 +1,7 @@
-#[cfg(any(target_os = "android", test))]
-#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+#[cfg(any(any(target_os = "android", target_env = "ohos"), test))]
+#[cfg_attr(not(any(target_os = "android", target_env = "ohos")), allow(dead_code))]
 mod android;
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", not(target_env = "ohos")))]
 mod linux;
 #[cfg(target_os = "macos")]
 mod macos;
@@ -13,17 +13,17 @@ use std::collections::HashSet;
 /// The font families the engine resolves by name on this host, each listed
 /// through the API the engine itself matches names against.
 pub fn system_families() -> Result<Vec<String>, String> {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_env = "ohos"))]
     let families = android::families()?;
-    #[cfg(target_os = "linux")]
+    #[cfg(all(target_os = "linux", not(target_env = "ohos")))]
     let families = linux::families()?;
     #[cfg(target_os = "macos")]
     let families = macos::families();
     #[cfg(windows)]
     let families = windows::families()?;
     #[cfg(not(any(
-        target_os = "android",
-        target_os = "linux",
+        any(target_os = "android", target_env = "ohos"),
+        all(target_os = "linux", not(target_env = "ohos")),
         target_os = "macos",
         windows
     )))]

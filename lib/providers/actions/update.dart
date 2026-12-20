@@ -44,6 +44,27 @@ class UpdateAction extends _$UpdateAction {
         ref.read(appSettingProvider).updateChannel,
         installedVersion: globalState.packageInfo.version,
       );
+    } on ProjectReleaseError catch (error) {
+      final asked = _askedByUser;
+      try {
+        if (asked) {
+          _state = const UpdatePrompted();
+          final strings = currentAppLocalizations;
+          final open = await dialogs.showMessage(
+            title: strings.checkUpdate,
+            message: TextSpan(
+              text: error == ProjectReleaseError.empty
+                  ? strings.noProjectReleases
+                  : strings.releasesUnavailable,
+            ),
+            confirmText: strings.viewReleases,
+          );
+          if (open == true) await openReleasePage();
+        }
+      } finally {
+        _state = const UpdateIdle();
+      }
+      return UpdateCheckOutcome.settled;
     } catch (error) {
       commonPrint.log(
         'checkForUpdate failed: ${compactError(error)}',

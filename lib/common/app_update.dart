@@ -83,20 +83,23 @@ Future<String> get macosInstallFailurePath async {
   return join(await appPath.updateDirPath, 'install-failed');
 }
 
-SelfUpdateAsset? get selfUpdateAsset => resolveSelfUpdateAsset();
+SelfUpdateAsset? get selfUpdateAsset =>
+    system.isOhos ? null : resolveSelfUpdateAsset();
 
 @visibleForTesting
 Future<bool> Function(Uri uri) launchReleasePage = launchUrl;
 
 const _builtReleaseTag = String.fromEnvironment('RELEASE_TAG');
 
+String get _platformReleaseTag => system.isOhos ? '' : _builtReleaseTag;
+
 /// A prerelease build carries only `X.Y.Z` as its version name, so the tag
 /// tool/package.dart writes into env.json is what tells it apart.
 ReleaseVersion installedReleaseVersion(
   String packageVersion, {
-  String builtTag = _builtReleaseTag,
+  String? builtTag,
 }) {
-  return ReleaseVersion.tryParse(builtTag) ??
+  return ReleaseVersion.tryParse(builtTag ?? _platformReleaseTag) ??
       ReleaseVersion.tryParse(packageVersion) ??
       const ReleaseVersion(0, 0, 0);
 }
@@ -104,20 +107,27 @@ ReleaseVersion installedReleaseVersion(
 /// About names a prerelease by its tag, which its version name leaves out.
 String installedVersionLabel(
   String packageVersion, {
-  String builtTag = _builtReleaseTag,
-}) => ReleaseVersion.tryParse(builtTag)?.toString() ?? 'v$packageVersion';
+  String? builtTag,
+  String? buildNumber,
+}) {
+  final label =
+      ReleaseVersion.tryParse(builtTag ?? _platformReleaseTag)?.toString() ??
+      'v$packageVersion';
+  return buildNumber == null || buildNumber.isEmpty
+      ? label
+      : '$label ($buildNumber)';
+}
 
 /// The installed version as the update card sets it beside a tag without its
 /// leading `v`.
-String installedVersionName(
-  String packageVersion, {
-  String builtTag = _builtReleaseTag,
-}) => installedVersionLabel(
-  packageVersion,
-  builtTag: builtTag,
-).replaceFirst(RegExp('^v'), '');
+String installedVersionName(String packageVersion, {String? builtTag}) =>
+    installedVersionLabel(
+      packageVersion,
+      builtTag: builtTag,
+    ).replaceFirst(RegExp('^v'), '');
 
-Future<bool> openReleasePage(String tag) {
+Future<bool> openReleasePage([String? tag]) {
+  if (tag == null) return launchReleasePage(Uri.parse(releasesUrl));
   return launchReleasePage(
     Uri.https('github.com', '/$repository/releases/tag/$tag'),
   );

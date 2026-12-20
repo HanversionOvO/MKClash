@@ -125,8 +125,47 @@ void main() {
     expect(received, isEmpty);
   });
 
-  group('androidLinks', () {
-    const channel = MethodChannel('test/link');
+  test('MKClash decodes an encoded subscription exactly once', () async {
+    await listen();
+    const url = 'https://example.com/sub?tag=foo%2Bbar&lang=zh#demo';
+    await emit('mkclash://install-config?url=${Uri.encodeComponent(url)}');
+    expect(received, [url]);
+  });
+
+  test(
+    'a launch without a valid, unambiguous import never adds a profile',
+    () async {
+      await listen();
+      for (final input in [
+        'mkclash://open?url=https://example.com/a',
+        'mkclash://user@install-config?url=https://example.com/a',
+        'mkclash://install-config:9000?url=https://example.com/a',
+        'mkclash://install-config/path?url=https://example.com/a',
+        'mkclash://install-config?url=https://example.com/a&url=https://example.com/b',
+        'mkclash://install-config?url=file:///example.yaml',
+      ]) {
+        await emit(input);
+      }
+      expect(received, isEmpty);
+    },
+  );
+
+  test('two incoming links wait for separate confirmation dialogs', () async {
+    final first = Completer<void>();
+    await linkManager.initAppLinksListen((url) async {
+      received.add(url);
+      if (received.length == 1) await first.future;
+    });
+    await emit('mkclash://install-config?url=https://example.com/first');
+    await emit('clashmeta://install-config?url=https://example.com/second');
+    expect(received, ['https://example.com/first']);
+    first.complete();
+    await pumpEventQueue();
+    expect(received.last, 'https://example.com/second');
+  });
+
+  group('mobileLinks', () {
+    const channel = MethodChannel('com.mikannqaq.mkclash/link');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -147,7 +186,7 @@ void main() {
         return ['flclash://install-config?url=https://example.com/a.yaml'];
       });
       final uris = <Uri>[];
-      final subscription = androidLinks(channel).listen(uris.add);
+      final subscription = mobileLinks(channel).listen(uris.add);
       await pumpEventQueue();
 
       await push('flclash://install-config?url=https://example.com/b.yaml');
@@ -160,6 +199,27 @@ void main() {
       ]);
       await subscription.cancel();
     });
+
+    test(
+      'a warm link arriving during startup does not overtake the launch link',
+      () async {
+        final pending = Completer<List<String>>();
+        messenger.setMockMethodCallHandler(channel, (_) => pending.future);
+        final uris = <Uri>[];
+        final subscription = mobileLinks(channel).listen(uris.add);
+        await push('mkclash://install-config?url=https://example.com/second');
+        expect(uris, isEmpty);
+        pending.complete([
+          'mkclash://install-config?url=https://example.com/first',
+        ]);
+        await pumpEventQueue();
+        expect(uris.map((uri) => uri.queryParameters['url']), [
+          'https://example.com/first',
+          'https://example.com/second',
+        ]);
+        await subscription.cancel();
+      },
+    );
   });
 
   test('destroy stops delivery and is safe to repeat', () async {
@@ -182,7 +242,7 @@ void main() {
     });
 
     test('unwraps the url of an install-config link for every scheme', () {
-      for (final scheme in ['clash', 'clashmeta', 'flclash']) {
+      for (final scheme in ['mkclash', 'clash', 'clashmeta', 'flclash']) {
         expect(
           profileUrlFromQrCodes([
             '$scheme://install-config?url=https%3A%2F%2Fexample.com%2Fa.yaml',

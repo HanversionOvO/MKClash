@@ -22,7 +22,7 @@ class RunClock extends _$RunClock {
     );
   }
 
-  /// The macOS menu bar title, all a hidden window shows, needs only the samples that change it.
+  /// A hidden window only needs changed traffic samples for its status item.
   TrafficFeed get _feed {
     if (_exiting || !running || !ref.read(screensSeenProvider)) {
       return TrafficFeed.off;
@@ -31,7 +31,7 @@ class RunClock extends _$RunClock {
       return TrafficFeed.everySecond;
     }
     final titled =
-        system.isMacOS &&
+        (system.isMacOS || (system.isOhos && trayPort != null)) &&
         !ref.read(safeModeProvider) &&
         ref.read(appSettingProvider).showTrayTitle;
     return titled ? TrafficFeed.changesOnly : TrafficFeed.off;

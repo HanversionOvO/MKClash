@@ -9,15 +9,18 @@ import 'app_localizations.dart';
 import 'exception.dart';
 import 'file.dart';
 import 'link.dart';
+import 'ohos_documents.dart';
 import 'path.dart';
 import 'system.dart';
 
 class Picker {
   Future<PlatformFile?> pickerFile() async {
+    if (system.isOhos) return OhosDocument.select();
     return FilePicker.pickFile(initialDirectory: await appPath.downloadDirPath);
   }
 
   Future<Uri?> saveFile(String fileName, Uint8List bytes) async {
+    if (system.isOhos) return OhosDocument.save(fileName, bytes);
     final uri = await FilePicker.saveFile(
       fileName: fileName,
       initialDirectory: await appPath.downloadDirPath,
@@ -35,6 +38,13 @@ class Picker {
     if (!await localFile.exists()) {
       await localFile.create(recursive: true);
     }
+    if (system.isOhos) {
+      try {
+        return await OhosDocument.saveFrom(fileName, localFile.path);
+      } finally {
+        await localFile.safeDelete();
+      }
+    }
     final bytes = await localFile.readAsBytes();
     final uri = await FilePicker.saveFile(
       fileName: fileName,
@@ -46,6 +56,15 @@ class Picker {
   }
 
   Future<String?> pickerConfigQRCode() async {
+    if (system.isOhos) {
+      final value = await OhosDocument.scan();
+      if (value == null) return null;
+      final url = profileUrlFromQrCodes([value]);
+      if (url == null) {
+        throw MessageException(currentAppLocalizations.pleaseUploadValidQrcode);
+      }
+      return url;
+    }
     final xFile = await ImagePicker().pickImage(source: ImageSource.gallery);
     if (xFile == null) {
       return null;
@@ -67,8 +86,16 @@ class Picker {
 }
 
 extension PlatformFileExt on PlatformFile {
-  Future<Uint8List> readBytes() {
-    return readAsBytes();
+  Future<void> releaseDocument() async {
+    if (this case final OhosDocument document) await document.release();
+  }
+
+  Future<Uint8List> readBytes() async {
+    try {
+      return await readAsBytes();
+    } finally {
+      await releaseDocument();
+    }
   }
 }
 

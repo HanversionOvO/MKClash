@@ -2,6 +2,8 @@ include: lint_options.yaml
 
 analyzer:
   exclude:
+    - .local/**
+    - ohos/**
     - build/**
     - core/**
     - services/**
